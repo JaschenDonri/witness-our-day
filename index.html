@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf5eb">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="2027年1月23日中午11:00 · 福青龙大酒楼 · 深圳市福田区彩田路2010号中深花园大厦5层">
+  <title>请你来见证</title>
+  <style>
+    :root{color-scheme:light;--paper:#fbf5eb;--wine:#7c373e;--ink:#463735;--rule:#ddcec0}
+    html{scrollbar-width:none}
+    html::-webkit-scrollbar{display:none}
+    html:has(.film[data-expanded]){overflow:hidden}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    main{width:100%}
+    .details{width:min(calc(100% - 2.75rem),27rem);margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:max(2rem,env(safe-area-inset-top)) 0 max(2rem,env(safe-area-inset-bottom));text-align:center;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+    h1{display:flex;align-items:center;justify-content:center;gap:.6em;margin:0;color:var(--wine);font:500 clamp(1.85rem,8.3vw,2.4rem)/1.32 var(--serif);letter-spacing:.12em}
+    h1::before,h1::after{content:"";width:1em;height:1px;background:#b99a7d}
+    .film{position:relative;isolation:isolate;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--paper)}
+    .film>img,.film>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border:0}
+    @media (orientation:landscape){
+      .film>img,.film>video{width:min(100%,56.25vh);width:min(100%,56.25dvh);margin-inline:auto}
+    }
+    .film:fullscreen{height:100%;background:var(--paper)}
+    video{background:var(--paper);opacity:0}
+    .has-frame video{opacity:1}
+    button{border:0;font:inherit;cursor:pointer;touch-action:manipulation;color:var(--wine);background:var(--paper)}
+    button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+    button svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    [hidden]{display:none!important}
+    .controls{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));display:flex;gap:5px}
+    .info-link{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.45em;min-height:44px;padding:0 .9em;border-radius:2rem;background:rgba(251,245,235,.94);color:var(--wine);text-decoration:none;font-size:.875rem}
+    .info-link svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6}
+    .film[data-expanded] .info-link{display:none}
+    .controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(251,245,235,.94)}
+    .prompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5em;white-space:nowrap;padding:.6rem 1rem;border-radius:2rem}
+    .sound-on,.film:not(.audible) .sound-on,.audible .sound-off{display:none}
+    .audible .sound-on{display:inline}
+    .details a{color:var(--wine);text-decoration:none}
+    .details a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    .date{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:.55em;margin:.9rem 0 1.25rem;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+    .date span{white-space:nowrap}
+    .date .weekday{font-size:.875rem;color:var(--wine)}
+    .place{display:block;position:relative;border-top:1px solid var(--rule);padding:1.25rem 0 1rem}
+    .place::before{content:"";position:absolute;top:0;left:50%;background:#b99670;width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 6px var(--paper)}
+    .place strong{display:block;margin-bottom:.35rem;font:600 1.5rem/1.4 var(--serif);letter-spacing:.06em}
+    .address{display:block;color:var(--ink);line-height:1.55}
+    .actions{display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap}
+    .details svg{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+    .actions>*{display:flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid #ba978b;border-radius:2rem;min-height:46px;padding:.5rem .9rem}
+    .actions .navigate{background:var(--wine);color:#fffaf4;border-color:var(--wine);flex:1.55 0 auto}
+    .actions button{flex:1 0 auto}
+    .actions .navigate:focus-visible{outline-color:var(--wine)}
+    .details a:active,.actions button:active{opacity:.72}
+    .copy-note{margin:.65rem 0 0;color:var(--wine);font-size:.9rem}
+    .manual{width:100%;min-height:4.5rem;padding:.5rem;color:var(--ink);background:#fffaf4;font:inherit;border:1px solid var(--rule);border-radius:.45rem}
+    .journey{margin:1.5rem 0 0;text-align:left}
+    .journey>div{display:grid;grid-template-columns:4.3rem minmax(0,1fr);gap:.65rem;align-items:start;padding:1rem 0;border-top:1px solid var(--rule)}
+    .journey>div:last-child{padding-bottom:0}
+    .journey dt{display:flex;align-items:center;gap:.45rem;color:var(--wine);font-weight:500}
+    .journey dd,.journey p{margin:0}
+    .route,.lot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .35rem}
+    .journey a{display:inline-flex;align-items:center;min-height:44px;margin:-9px 0;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#b59183;white-space:nowrap}
+    .journey .hint{color:#705c51;font-size:.9375rem;margin-top:.32rem;text-wrap:pretty}
+    .hint span,.lot span{white-space:nowrap}
+    .lot+.lot{margin-top:.85rem}
+    .lot span{color:#705c51;font-size:.9rem}
+    @media(max-width:360px){
+      .details{width:calc(100% - 2rem)}
+      .journey>div{grid-template-columns:3.8rem minmax(0,1fr);gap:.5rem}
+      .journey dt{gap:.3rem}
+      .actions>*{padding-inline:.65rem}
+      .date{font-size:1rem}
+    }
+    noscript a{color:var(--wine)}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="film" id="film">
+      <img src="poster.jpg" alt="" width="540" height="960">
+      <video id="movie" src="film.mp4" width="720" height="1280" poster="poster.jpg" autoplay muted playsinline webkit-playsinline x5-playsinline preload="auto" aria-label="婚礼短片《九生九世》"></video>
+      <button class="prompt" id="prompt" type="button" hidden>轻点播放</button>
+      <a class="info-link" href="#details">婚礼信息<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></a>
+      <div class="controls">
+        <button id="pause" type="button" aria-label="暂停播放" title="暂停播放" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14m7-14v14" stroke-width="3"/></svg>
+        </button>
+        <button id="sound" type="button" aria-label="开启声音" title="开启声音">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/><path class="sound-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+        </button>
+        <button id="expand" type="button" aria-label="全屏观看" title="全屏观看" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="extent-icon" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+        </button>
+      </div>
+    </div>
+    <noscript><a href="film.mp4">播放短片</a></noscript>
+    <section class="details" id="details" aria-labelledby="title">
+      <h1 id="title">请你来见证</h1>
+      <time class="date" datetime="2027-01-23T11:00:00+08:00"><span>2027年1月23日</span><span class="weekday">周六</span><span>中午 11:00</span></time>
+      <a class="place" href="https://uri.amap.com/navigation?to=114.068540,22.531205,福青龙大酒楼&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1" aria-label="用高德地图导航至福青龙大酒楼，深圳市福田区彩田路2010号中深花园大厦5层">
+        <strong>福青龙大酒楼</strong>
+        <span class="address">深圳市福田区彩田路2010号<br>中深花园大厦5层</span>
+      </a>
+      <div class="actions">
+        <a class="navigate" href="https://uri.amap.com/navigation?to=114.068540,22.531205,福青龙大酒楼&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>高德地图导航
+        </a>
+        <button id="copy" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg><span>复制地址</span>
+        </button>
+      </div>
+      <div role="status" class="copy-note" hidden>请长按下方地址复制</div>
+      <textarea class="manual" readonly aria-label="酒楼名称和地址" hidden></textarea>
+      <dl class="journey" aria-label="交通与停车">
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M9 6h6M9 18l-3 4m9-4 3 4M8 21h8M9 14.5h.1m5.9 0h.1"/></svg>地铁</dt>
+          <dd>
+            <p class="route"><span>岗厦站 E 口</span><a href="https://uri.amap.com/navigation?from=114.068377,22.532933,岗厦地铁站E口&amp;to=114.068540,22.531205,福青龙大酒楼&amp;mode=walk&amp;src=wedding_invitation&amp;callnative=1">步行导航</a></p>
+            <p class="hint">乘 1 号线或 10 号线，出站沿彩田路向南步行约 200 米（约 3 分钟）。</p>
+          </dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 7h16M4 13h16m-12 3h.1m7.9 0h.1M7 19v2m10-2v2"/></svg>公交</dt>
+          <dd>
+            <p class="route"><span>联合广场站</span><a href="https://uri.amap.com/navigation?to=114.068540,22.531205,福青龙大酒楼&amp;mode=bus&amp;src=wedding_invitation&amp;callnative=1">公交路线</a></p>
+            <p class="hint">63、73、229、337、339、369 路等，下车后步行约 <span>5–8 分钟</span>。</p>
+          </dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></svg>停车</dt>
+          <dd>
+            <p class="lot"><a href="https://uri.amap.com/navigation?to=114.068509,22.532033,中深花园大厦停车场&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1" aria-label="导航到中深花园大厦停车场">中深花园大厦停车场</a><span>步行约 2 分钟</span></p>
+            <p class="lot"><a href="https://uri.amap.com/navigation?to=114.068492,22.530007,联合广场停车场&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1" aria-label="导航到联合广场停车场">联合广场停车场</a><span>步行约 2 分钟</span></p>
+            <p class="hint">车位和收费以现场为准。</p>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+  <script>
+    const film = document.querySelector("#film");
+    const movie = document.querySelector("#movie");
+    const promptButton = document.querySelector("#prompt");
+    const soundButton = document.querySelector("#sound");
+    const pauseButton = document.querySelector("#pause");
+    const expandButton = document.querySelector("#expand");
+    const inPreview = window.parent !== window && new URLSearchParams(location.search).get("preview") === "phone";
+    const previewOrigin = location.protocol === "file:" ? "*" : location.origin;
+    for (const link of document.querySelectorAll(".details a")) {
+      if (inPreview) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      link.addEventListener("click", () => movie.pause());
+    }
+    const copyButton = document.querySelector("#copy");
+    const copyLabel = copyButton.querySelector("span");
+    const addressBox = document.querySelector(".manual");
+    const copyNote = document.querySelector(".copy-note");
+    const destination = document.querySelector(".place strong").textContent + "，" + document.querySelector(".address").textContent;
+    copyButton.hidden = false;
+    let clearCopy;
+    copyButton.addEventListener("click", async () => {
+      clearTimeout(clearCopy);
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(destination);
+        copied = true;
+      } catch {
+        addressBox.value = destination;
+        addressBox.hidden = false;
+        addressBox.focus({preventScroll:true});
+        addressBox.select();
+        addressBox.setSelectionRange(0, destination.length);
+        try { copied = document.execCommand("copy"); } catch {}
+      }
+      copyNote.hidden = addressBox.hidden = copied;
+      if (copied) {
+        copyButton.focus({preventScroll:true});
+        copyLabel.textContent = "已复制";
+        clearCopy = setTimeout(() => { copyLabel.textContent = "复制地址"; }, 2200);
+      }
+    });
+    function showExtent(expanded) {
+      film.toggleAttribute("data-expanded", expanded);
+      if (expanded) window.scrollTo(0, 0);
+      const label = expanded ? "退出全屏" : "全屏观看";
+      expandButton.title = label;
+      expandButton.setAttribute("aria-label", label);
+      document.querySelector("#extent-icon").setAttribute("d", expanded
+        ? "M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"
+        : "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5");
+    }
+    expandButton.hidden = !(inPreview || (document.fullscreenEnabled && film.requestFullscreen) || movie.webkitEnterFullscreen);
+    expandButton.addEventListener("click", async () => {
+      if (inPreview) { window.parent.postMessage("invitation:toggle-immersive", previewOrigin); return; }
+      try {
+        if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+        if (document.fullscreenEnabled && film.requestFullscreen) { await film.requestFullscreen(); return; }
+      } catch {}
+      if (movie.webkitEnterFullscreen) {
+        try { movie.webkitEnterFullscreen(); return; } catch {}
+      }
+      expandButton.hidden = true;
+    });
+    document.addEventListener("fullscreenchange", () => showExtent(document.fullscreenElement === film));
+    if (inPreview) window.addEventListener("message", event => {
+      const localFile = location.protocol === "file:" && (event.origin === "null" || event.origin === "file://");
+      if (event.source !== window.parent || (!localFile && event.origin !== location.origin)) return;
+      if (event.data === "invitation:immersive-on") showExtent(true);
+      if (event.data === "invitation:immersive-off") showExtent(false);
+    });
+    function promptFor(label) {
+      promptButton.textContent = label;
+      promptButton.hidden = false;
+      pauseButton.hidden = true;
+    }
+    function syncSound() {
+      const label = movie.muted ? "开启声音" : "关闭声音";
+      soundButton.setAttribute("aria-label", label);
+      soundButton.title = label;
+      film.classList.toggle("audible", !movie.muted);
+    }
+    async function start() {
+      if (movie.error) movie.load();
+      if (movie.ended) movie.currentTime = 0;
+      try { await movie.play(); }
+      catch { if (movie.paused || movie.error) promptFor(movie.error ? "重新加载" : "轻点播放"); }
+    }
+    movie.addEventListener("playing", () => {
+      film.classList.add("has-frame");
+      promptButton.hidden = true;
+      pauseButton.hidden = false;
+    });
+    movie.addEventListener("pause", () => promptFor(movie.ended ? "再看一次" : "继续播放"));
+    movie.addEventListener("ended", () => {
+      film.classList.remove("has-frame");
+      promptFor("再看一次");
+    });
+    movie.addEventListener("error", () => {
+      film.classList.remove("has-frame");
+      promptFor("重新加载");
+    });
+    movie.addEventListener("volumechange", syncSound);
+    promptButton.addEventListener("click", start);
+    pauseButton.addEventListener("click", () => movie.pause());
+    soundButton.addEventListener("click", () => {
+      movie.muted = !movie.muted;
+      syncSound();
+      if (!movie.muted && movie.paused) start();
+    });
+    movie.muted = true;
+    syncSound();
+    start();
+  </script>
+</body>
+</html>
