@@ -15,6 +15,14 @@
     *{box-sizing:border-box}
     body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
     main{width:100%}
+    .photo-paper{position:relative;isolation:isolate;background:var(--paper);--rule:rgba(119,73,49,.23)}
+    .photo-paper::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("paper-0ed3e02f.jpg") center 32%/cover no-repeat}
+    .photo-paper .journey .hint,.photo-paper .lot span{color:#57443b}
+    .photo-paper #copy{background:rgba(251,245,235,.68)}
+    @media(min-width:600px){
+      .photo-paper::before{width:min(100%,max(40rem,78vh));margin-inline:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+    }
+    @media(forced-colors:active){.photo-paper::before{display:none}}
     .details{width:min(calc(100% - 2.75rem),27rem);margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:max(2rem,env(safe-area-inset-top)) 0 max(2rem,env(safe-area-inset-bottom));text-align:center;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
     h1{position:relative;width:min(80%,17rem);margin:0 auto;color:var(--wine);font:500 1.8rem/1.3 var(--serif)}
     h1 img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
@@ -46,8 +54,8 @@
     .date{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:.55em;margin:.9rem 0 1.25rem;font-size:1.0625rem;font-variant-numeric:tabular-nums}
     .date span{white-space:nowrap}
     .date .weekday{font-size:.875rem;color:var(--wine)}
-    .place{display:block;position:relative;border-top:1px solid var(--rule);padding:1.25rem 0 1rem}
-    .place::before{content:"";position:absolute;top:0;left:50%;background:#b99670;width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 6px var(--paper)}
+    .place{display:block;position:relative;background:linear-gradient(to right,var(--rule) calc(50% - 12px),transparent calc(50% - 12px) calc(50% + 12px),var(--rule) calc(50% + 12px)) top/100% 1px no-repeat;padding:1.25rem 0 1rem}
+    .place::before{content:"";position:absolute;top:0;left:50%;background:#b99670;width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);}
     .place strong{display:block;margin-bottom:.35rem;font:600 1.5rem/1.4 var(--serif);letter-spacing:.06em}
     .address{display:block;color:var(--ink);line-height:1.55}
     .actions{display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap}
@@ -100,7 +108,8 @@
       </div>
     </div>
     <noscript><a href="film.mp4">播放短片</a></noscript>
-    <section class="details" id="details" aria-labelledby="title">
+    <section class="photo-paper" id="details" aria-labelledby="title">
+      <div class="details">
       <h1 id="title"><span>请你来见证</span><img src="title-b2bc7dce.jpg" width="1050" height="294" alt="" aria-hidden="true"></h1>
       <time class="date" datetime="2027-01-23T11:00:00+08:00"><span>2027年1月23日</span><span class="weekday">周六</span><span>中午 11:00</span></time>
       <a class="place" href="https://uri.amap.com/navigation?to=114.068540,22.531205,福青龙大酒楼&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1" aria-label="用高德地图导航至福青龙大酒楼，深圳市福田区彩田路2010号中深花园大厦5层">
@@ -141,6 +150,7 @@
           </dd>
         </div>
       </dl>
+      </div>
     </section>
   </main>
   <script>
