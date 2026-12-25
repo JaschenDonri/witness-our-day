@@ -86,6 +86,34 @@
       .date{font-size:1rem}
     }
     noscript a{color:var(--wine)}
+    .keepsake{position:relative;isolation:isolate;width:min(100%,37rem);margin:auto;background:var(--paper);overflow:hidden;color:var(--wine);text-align:center}
+    .keepsake p,.keepsake h2,.keepsake figure{margin:0}
+    .keepsake figure{position:relative}
+    .keepsake img{display:block;width:100%;height:auto}
+    .announcement{position:relative;isolation:isolate;padding:10.8% 0 31%}
+    .save-date{display:flex;align-items:center;justify-content:center;gap:1.15em;color:#95694b;text-transform:uppercase;letter-spacing:.29em;font:500 clamp(.76rem,3.1vw,.95rem)/1.3 Baskerville,Georgia,"Times New Roman",serif}
+    .save-date i{display:block;width:2.45em;height:1px;background:currentColor;position:relative;opacity:.8}
+    .save-date i::after{content:"";position:absolute;right:0;top:-1.5px;width:4px;height:4px;background:currentColor;transform:rotate(45deg)}
+    .save-date i:last-child{transform:rotate(180deg)}
+    .announcement h2{width:66%;margin:6.4% auto 0;position:relative}
+    .announcement h2::before,.announcement h2::after{content:"";position:absolute;top:3%;height:86%;width:3.2%;border-color:#622d32;border-width:0;border-style:solid}
+    .announcement h2::before{right:105%;border-top-width:1.5px;border-left-width:1.5px}
+    .announcement h2::after{left:105%;border-bottom-width:1.5px;border-right-width:1.5px}
+    .announcement time{display:block;margin-top:4.6%;font:normal clamp(1.03rem,4.6vw,1.52rem)/1.35 Baskerville,Georgia,"Times New Roman",serif;letter-spacing:.19em;color:#573c37;font-variant-numeric:lining-nums}
+    .announcement time span{margin:0 .36em;color:#a67552;font-size:.88em}
+    .our-signature{position:absolute;z-index:-1;width:106%;height:44%;left:-3%;bottom:-2.8%;transform:rotate(-7deg);color:rgba(149,71,83,.19);stroke-width:2.15;pointer-events:none}
+    .happiness{position:absolute;right:6.4%;width:23%;aspect-ratio:368/375;top:0;transform:translateY(-64%);background:linear-gradient(to bottom,#7f303c 64%,#fff2dc 64%);font-size:0;pointer-events:none;-webkit-mask:url("xi-c6d4bdf4.png") center/contain no-repeat;mask:url("xi-c6d4bdf4.png") center/contain no-repeat}
+    .between-photos{position:relative;padding:7.8% 0 8.3%}
+    .little-fish{display:block;width:30%;margin:0 auto 3.6%;color:#b67b52}
+    .between-photos p{color:#623b36;font:500 clamp(1.01rem,4.35vw,1.35rem)/1.94 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;letter-spacing:.11em}
+    .keepsake .photo-print{width:87%;margin:0 auto;background:#fffdf7;padding:1.65%;box-shadow:0 2px 5px #714a2a12,0 8px 22px #714a2a11;transform:rotate(-1.75deg)}
+    .photo-print::before,.photo-print::after{content:"";position:absolute;width:19%;height:8%;background:rgba(220,188,141,.55);clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,97% 60%,100% 80%,99% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%)}
+    .photo-print::before{top:1.6%;left:-5%;transform:rotate(-35deg)}
+    .photo-print::after{bottom:1.6%;right:-5%;transform:rotate(-35deg)}
+    .end-flourish{padding:8.4% 0 7.4%;color:#ac7559}
+    .end-flourish svg{display:block;width:27%;margin:auto}
+    @supports not ((-webkit-mask-image:url("")) or (mask-image:url(""))){.happiness{font:500 5.5rem/1 "Songti SC",serif;color:var(--wine);background:none}}
+
   </style>
 </head>
 <body>
@@ -108,6 +136,45 @@
       </div>
     </div>
     <noscript><a href="film.mp4">播放短片</a></noscript>
+    <section class="keepsake" id="our-story" aria-labelledby="reunion">
+      <div class="announcement">
+        <p class="save-date" lang="en"><i></i>Save the Date<i></i></p>
+        <h2 id="reunion"><img src="meeting-9027d428.png" width="1223" height="127" alt="这一世，请你来见证"></h2>
+        <time datetime="2027-01-23">2027<span>/</span>01<span>/</span>23</time>
+        <svg class="our-signature" viewBox="0 0 440 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-18 70C27 40 103 2 106 38C109 72 56 135 32 115C10 97 54 19 96 17C119 16 115 62 85 76C72 82 67 74 82 68C96 62 105 70 124 63"/>
+            <path d="M127 58C121 66 107 91 116 92C124 94 138 77 147 64C136 82 131 97 146 90C161 83 172 65 174 60C176 52 166 53 166 61C166 70 180 65 187 61C176 74 166 98 195 85C207 80 215 74 222 71"/>
+            <path d="M222 45C255 19 315 5 323 33C336 77 220 131 204 104C197 91 232 77 254 76M275 12C259 28 235 91 229 116"/>
+            <path d="M346 65C342 55 321 66 313 82C303 102 328 87 343 69C327 91 339 97 358 79L372 63C346 106 377 94 398 64C383 93 372 133 341 138C316 141 338 111 385 94C402 88 424 83 458 57"/>
+          </g>
+        </svg>
+      </div>
+      <figure class="eyes">
+        <img loading="lazy" decoding="async" src="goldfish-330af786.jpg" width="1170" height="780" alt="我们隔着鱼缸相视而笑，金鱼从眼前游过">
+        <span class="happiness" aria-hidden="true">囍</span>
+      </figure>
+      <div class="between-photos">
+        <svg class="little-fish" viewBox="0 0 148 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 24q10-5 21-1t20 1M106 23q12-4 22 0t19-1" opacity=".55"/>
+          <g id="fin">
+            <path d="M68 22C62 12 52 15 46 23C51 29 61 31 68 22ZM46 23Q40 15 34 16Q39 23 33 30Q42 30 46 23Z"/>
+            <path d="M52 18Q52 12 58 12L61 17M57 27Q51 34 48 32L52 27M61 17Q57 21 61 26"/>
+            <circle cx="64" cy="21" r=".75" fill="currentColor"/>
+          </g>
+          <use href="#fin" transform="translate(148 0) scale(-1 1)"/>
+          <path d="M74 17C72 15 66 11 69 8C71 6 73 7 74 9C75 7 77 6 79 8C82 11 76 15 74 17Z" fill="currentColor" stroke="none"/>
+        </svg>
+        <p>故事里，我们相遇了九次。<br>这一次，想和你们同框。</p>
+      </div>
+      <figure class="photo-print">
+        <img loading="lazy" decoding="async" src="books-b7c4b20f.jpg" width="1170" height="780" alt="我们躺在摊开的书本间，伸手比出取景框">
+      </figure>
+      <div class="end-flourish" aria-hidden="true">
+        <svg viewBox="0 0 118 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.15"><path d="M1 15C25 14 47 16 58 21C83 0 63 0 59 11C53 0 38 4 58 21C69 16 92 14 117 15"/></svg>
+      </div>
+    </section>
+
     <section class="photo-paper" id="details" aria-labelledby="title">
       <div class="details">
       <h1 id="title"><span>请你来见证</span><img src="title-b2bc7dce.jpg" width="1050" height="294" alt="" aria-hidden="true"></h1>
