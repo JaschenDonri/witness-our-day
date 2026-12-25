@@ -7,6 +7,9 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="2027年1月23日中午11:00 · 福青龙大酒楼 · 深圳市福田区彩田路2010号中深花园大厦5层">
   <title>请你来见证</title>
+  <script>
+    if (!location.hash && "scrollRestoration" in history) history.scrollRestoration = "manual";
+  </script>
   <style>
     :root{color-scheme:light;--paper:#fbf5eb;--wine:#7c373e;--ink:#463735;--rule:#ddcec0}
     html{scrollbar-width:none}
@@ -234,7 +237,7 @@
         link.target = "_blank";
         link.rel = "noopener noreferrer";
       }
-      link.addEventListener("click", () => movie.pause());
+      link.addEventListener("click", () => { cancelReplay(); movie.pause(); });
     }
     const copyButton = document.querySelector("#copy");
     const copyLabel = copyButton.querySelector("span");
@@ -304,23 +307,46 @@
       soundButton.title = label;
       film.classList.toggle("audible", !movie.muted);
     }
+    let replayTimer = null;
+    let replayWhenVisible = false;
+    let hasStarted = false;
+    function cancelReplay() {
+      clearTimeout(replayTimer);
+      replayTimer = null;
+      replayWhenVisible = false;
+    }
+    function replay() {
+      replayTimer = null;
+      if (!movie.ended || movie.error) return;
+      if (document.hidden) { replayWhenVisible = true; return; }
+      start();
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (replayWhenVisible && !document.hidden) replay();
+    });
     async function start() {
+      cancelReplay();
       if (movie.error) movie.load();
       if (movie.ended) movie.currentTime = 0;
       try { await movie.play(); }
       catch { if (movie.paused || movie.error) promptFor(movie.error ? "重新加载" : "轻点播放"); }
     }
     movie.addEventListener("playing", () => {
+      hasStarted = true;
+      cancelReplay();
       film.classList.add("has-frame");
       promptButton.hidden = true;
       pauseButton.hidden = false;
     });
     movie.addEventListener("pause", () => promptFor(movie.ended ? "再看一次" : "继续播放"));
     movie.addEventListener("ended", () => {
+      cancelReplay();
+      replayTimer = setTimeout(replay, 5000);
       film.classList.remove("has-frame");
       promptFor("再看一次");
     });
     movie.addEventListener("error", () => {
+      cancelReplay();
       film.classList.remove("has-frame");
       promptFor("重新加载");
     });
@@ -332,6 +358,9 @@
       syncSound();
       if (!movie.muted && movie.paused) start();
     });
+    document.addEventListener("WeixinJSBridgeReady", () => {
+      if (!hasStarted && movie.paused && !movie.ended && !movie.error && movie.currentTime === 0) start();
+    }, {once:true});
     movie.muted = true;
     syncSound();
     start();
