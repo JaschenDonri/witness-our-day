@@ -117,6 +117,17 @@
     .end-flourish svg{display:block;width:27%;margin:auto}
     @supports not ((-webkit-mask-image:url("")) or (mask-image:url(""))){.happiness{font:500 5.5rem/1 "Songti SC",serif;color:var(--wine);background:none}}
 
+    .photo-paper .place{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);align-items:center;gap:clamp(.8rem,4.2vw,1.35rem);padding:1.18rem 0 1.12rem}
+    .place .venue{text-align:left;min-width:0}
+    .place .venue strong{letter-spacing:.025em;font-size:clamp(1.15rem,5.55vw,1.5rem);white-space:nowrap;line-height:1.35;margin:0 0 .32rem}
+    .place .address{font-size:1rem;line-height:1.47}
+    .place .address span{display:block}
+    .place .map-card{position:relative;display:block;border:1px solid #c8b19b;overflow:hidden;border-radius:.8rem;background:#f2ebdd;box-shadow:0 2px 6px #633c2310}
+    .details .map-card .map-plan{display:block;width:100%;height:clamp(5.35rem,22.5vw,6.25rem);stroke:none;fill:none}
+    .map-caption{display:flex;align-items:center;justify-content:center;gap:.32rem;min-height:1.9rem;color:var(--wine);font-size:.9rem;font-weight:500;letter-spacing:.04em;background:rgba(255,251,242,.96);border-top:1px solid #d2bfaa}
+    .map-caption svg{width:1rem;height:1rem}
+    @media(max-width:359px){.photo-paper .place{gap:.65rem;grid-template-columns:40% 1fr}.place .venue strong{font-size:1.15rem}.place .address{font-size:.94rem}}
+    @media(max-width:300px){.photo-paper .place{grid-template-columns:1fr}.place .venue{text-align:center}.place .venue strong{white-space:normal}}
   </style>
 </head>
 <body>
@@ -182,10 +193,36 @@
       <div class="details">
       <h1 id="title"><span>请你来见证</span><img src="title-b2bc7dce.jpg" width="1050" height="294" alt="" aria-hidden="true"></h1>
       <time class="date" datetime="2027-01-23T11:00:00+08:00"><span>2027年1月23日</span><span class="weekday">周六</span><span>中午 11:00</span></time>
-      <a class="place" href="https://uri.amap.com/navigation?to=114.068540,22.531205,福青龙大酒楼&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1" aria-label="用高德地图导航至福青龙大酒楼，深圳市福田区彩田路2010号中深花园大厦5层">
-        <strong>福青龙大酒楼</strong>
-        <span class="address">深圳市福田区彩田路2010号<br>中深花园大厦5层</span>
-      </a>
+      <div class="place">
+        <a class="map-card" id="location-pin" href="https://apis.map.qq.com/uri/v1/marker?marker=coord:22.531205,114.068540;title:%E7%A6%8F%E9%9D%92%E9%BE%99%E5%A4%A7%E9%85%92%E6%A5%BC;addr:%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%A6%8F%E7%94%B0%E5%8C%BA%E5%BD%A9%E7%94%B0%E8%B7%AF2010%E5%8F%B7%E4%B8%AD%E6%B7%B1%E8%8A%B1%E5%9B%AD%E5%A4%A7%E5%8E%A65%E5%B1%82&amp;referer=ourday" aria-label="查看福青龙大酒楼位置，岗厦地铁站 E 口向南约 200 米">
+          <svg class="map-plan" viewBox="0 0 158 104" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+            <rect width="158" height="104" fill="#ede6d8"/>
+            <path fill="#d4ddc9" d="M0 0H42V31H0zM122 48h36v34h-36z"/>
+            <path d="M0 39H60M66 22H158M0 85H158M109 0V104M25 39V104" stroke="#fffdf7" stroke-width="5"/>
+            <path d="M0 104Q30 99 38 93T64 85H163" stroke="#fffdf7" stroke-width="6"/>
+            <path d="M55 -3V107" stroke="#d8c6a8" stroke-width="18"/>
+            <path d="M55 -3V107" stroke="#fffaf0" stroke-width="15"/>
+            <path d="M83 30h19v16H83zM82 52h20v24H82zM2 46h16v27H2zM31 45h11v14H31zM31 63h11v16H31zM116 28h40v12h-40z" fill="#ded3c1"/>
+            <path d="M72 24V76H87" stroke="#a74743" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 4"/>
+            <circle cx="72" cy="23" r="3.6" fill="#fffaf0" stroke="#8c3d42" stroke-width="2"/>
+            <rect x="62" y="2" width="89" height="18" rx="5" fill="#fffcf4"/>
+            <rect x="64" y="4" width="14" height="14" rx="3" fill="#446f69"/>
+            <g font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" text-anchor="middle" fill="#5f5144">
+              <text x="71" y="15" font-weight="bold" fill="#fff">M</text>
+              <text x="114" y="15" font-weight="500">岗厦站 E 口</text>
+              <text x="55" y="26"><tspan x="55">彩</tspan><tspan x="55" dy="14">田</tspan><tspan x="55" dy="14">路</tspan></text>
+            </g>
+            <ellipse cx="88" cy="76" rx="8.5" ry="3" fill="#88303a" opacity=".26"/>
+            <path d="M88 76C84 71 74 62 74 54a14 14 0 0 1 28 0c0 8-10 17-14 22Z" fill="#913843" stroke="#fff9ef" stroke-width="1.7"/>
+            <path fill="#fff8e9" d="M88 61c-1.2-1-7-5.4-7-9a3.8 3.8 0 0 1 7-1.9 3.8 3.8 0 0 1 7 1.9c0 3.6-5.8 8-7 9Z"/>
+          </svg>
+          <span class="map-caption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>查看位置</span>
+        </a>
+        <div class="venue">
+          <strong>福青龙大酒楼</strong>
+          <span class="address"><span>深圳市福田区</span><span>彩田路2010号</span><span>中深花园大厦5层</span></span>
+        </div>
+      </div>
       <div class="actions">
         <a class="navigate" href="https://uri.amap.com/navigation?to=114.068540,22.531205,福青龙大酒楼&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>高德地图导航
@@ -239,6 +276,40 @@
       }
       link.addEventListener("click", () => { cancelReplay(); movie.pause(); });
     }
+    const pin = document.querySelector("#location-pin");
+    pin.addEventListener("click", event => {
+      const bridge = window.WeixinJSBridge;
+      if (inPreview || !/MicroMessenger/i.test(navigator.userAgent) ||
+          !bridge || typeof bridge.invoke !== "function") return;
+      event.preventDefault();
+      const [latitude, longitude] = new URL(pin.href).searchParams.get("marker")
+        .split(";")[0].slice(6).split(",").map(Number);
+      const venue = {
+        latitude, longitude, scale: 17,
+        name: document.querySelector(".venue strong").textContent,
+        address: document.querySelector(".address").textContent,
+        infoUrl: pin.href
+      };
+      let done = false;
+      function finish(fallback) {
+        if (done) return;
+        done = true;
+        clearTimeout(watchdog);
+        document.removeEventListener("visibilitychange", onHide);
+        window.removeEventListener("pagehide", onHide);
+        if (fallback && !document.hidden) location.assign(pin.href);
+      }
+      function onHide() { if (document.hidden) finish(false); }
+      const watchdog = setTimeout(() => finish(true), 2400);
+      document.addEventListener("visibilitychange", onHide);
+      window.addEventListener("pagehide", onHide, {once:true});
+      try {
+        bridge.invoke("openLocation", venue, result => {
+          const status = result && (result.err_msg || result.errMsg) || "";
+          finish(!/:(ok|cancel)/i.test(status));
+        });
+      } catch { finish(true); }
+    });
     const copyButton = document.querySelector("#copy");
     const copyLabel = copyButton.querySelector("span");
     const addressBox = document.querySelector(".manual");
