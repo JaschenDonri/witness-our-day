@@ -16,8 +16,11 @@
     body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
     main{width:100%}
     .details{width:min(calc(100% - 2.75rem),27rem);margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:max(2rem,env(safe-area-inset-top)) 0 max(2rem,env(safe-area-inset-bottom));text-align:center;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
-    h1{display:flex;align-items:center;justify-content:center;gap:.6em;margin:0;color:var(--wine);font:500 clamp(1.85rem,8.3vw,2.4rem)/1.32 var(--serif);letter-spacing:.12em}
-    h1::before,h1::after{content:"";width:1em;height:1px;background:#b99a7d}
+    h1{position:relative;width:min(80%,17rem);margin:0 auto;color:var(--wine);font:500 1.8rem/1.3 var(--serif)}
+    h1 img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+    h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media(max-height:740px){.details{padding-block:1.5rem}.details .date{margin:.55rem 0 1rem}}
+    @media(forced-colors:active){h1 img{display:none}h1 span{position:static;width:auto;height:auto;clip-path:none}}
     .film{position:relative;isolation:isolate;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--paper)}
     .film>img,.film>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border:0}
     @media (orientation:landscape){
@@ -98,7 +101,7 @@
     </div>
     <noscript><a href="film.mp4">播放短片</a></noscript>
     <section class="details" id="details" aria-labelledby="title">
-      <h1 id="title">请你来见证</h1>
+      <h1 id="title"><span>请你来见证</span><img src="title-b2bc7dce.jpg" width="1050" height="294" alt="" aria-hidden="true"></h1>
       <time class="date" datetime="2027-01-23T11:00:00+08:00"><span>2027年1月23日</span><span class="weekday">周六</span><span>中午 11:00</span></time>
       <a class="place" href="https://uri.amap.com/navigation?to=114.068540,22.531205,福青龙大酒楼&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1" aria-label="用高德地图导航至福青龙大酒楼，深圳市福田区彩田路2010号中深花园大厦5层">
         <strong>福青龙大酒楼</strong>
