@@ -1,0 +1,85 @@
+.wish-tools,.guest-sheet{--w-paper:#fbf5eb;--w-ink:#493630;--w-red:#7c373e;--w-rule:#dfcdb9;--w-muted:#785d51;--w-serif:"Songti SC",STSong,"Noto Serif CJK SC",serif}
+.wish-tools{position:fixed;top:max(10px,env(safe-area-inset-top));left:0;right:0;z-index:80;pointer-events:none;isolation:isolate}
+.wish-tools button,.guest-sheet button{font:inherit;border:0;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;cursor:pointer;min-height:44px;color:var(--w-red);background:none;touch-action:manipulation}
+.wish-tools button svg,.guest-sheet button svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wish-launch{position:absolute;right:max(12px,env(safe-area-inset-right));top:0;display:flex;gap:6px;align-items:center;pointer-events:auto;z-index:1}
+.wish-launch button{background:rgba(255,250,241,.95);border:1px solid #a87d651f;box-shadow:0 2px 9px rgba(83,39,32,.11);border-radius:2rem;min-width:44px;font-size:.9rem;font-weight:500}
+#open-wishes{padding:0 .87rem}
+#barrage-switch{width:44px;padding:0}
+#barrage-switch svg{width:24px;height:23px}
+#barrage-switch[aria-pressed=true] .wish-off{display:none}
+#barrage-switch[aria-pressed=false]{color:#705e58}
+#barrage-note{position:absolute;top:49px;right:12px;padding:.4rem .8rem;background:#412b29e8;color:white;font-size:.875rem;border-radius:.6rem}
+#wish-sky{pointer-events:none;overflow:hidden;font-size:.94rem}
+.wish-lane{width:100%;height:40px;overflow:hidden;position:relative;pointer-events:none}
+.wish-lane:first-child{width:calc(100% - 10.8rem - env(safe-area-inset-right));margin:2px 0 4px}
+.flying-wish{display:inline-flex;align-items:center;position:absolute;top:2px;left:0;white-space:nowrap;will-change:transform;padding:0 1rem;height:35px;gap:.44rem;border-radius:2rem;pointer-events:none;color:#fffbf3;background:rgba(67,35,38,.82);box-shadow:inset 0 0 0 1px #ffefd333;font-weight:400;line-height:1.35}
+.flying-wish b{color:#ffddb0;font-weight:500}
+.flying-wish i{font-style:normal;font-size:.84em;color:#ffcfbf}
+.wish-lane:nth-child(2) .flying-wish{background:rgba(35,61,55,.84)}
+.flying-wish.static{right:8px;left:8px;white-space:nowrap;overflow:hidden}
+.flying-wish.static span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.flying-wish.static b{max-width:34%;overflow:hidden;text-overflow:ellipsis}
+html.wishes-open,html.wishes-open body{overflow:hidden;overscroll-behavior:none}
+html.wishes-open .wish-tools{visibility:hidden}
+.guest-sheet{position:fixed;inset:0;margin:auto;padding:0;border:none;width:min(100%,31rem);height:min(90vh,52rem);height:min(90dvh,52rem);max-width:none;max-height:none;overflow:hidden;box-sizing:border-box;color:var(--w-ink);background:var(--w-paper);border-radius:1.35rem;box-shadow:0 28px 75px #30131445;z-index:120;line-height:1.55}
+.guest-sheet[open]{display:flex;flex-direction:column}
+.guest-sheet:not([open]){display:none}
+.guest-sheet::backdrop{background:rgba(40,25,24,.54);backdrop-filter:blur(4px)}
+.wish-header{display:flex;flex:none;align-items:center;justify-content:center;position:relative;min-height:3.85rem;border-bottom:1px solid var(--w-rule);background:#faf2e6}
+.wish-header h2,.wish-heading h3{font:600 1.35rem/1.3 var(--w-serif);letter-spacing:.07em;color:var(--w-red);margin:0}
+.wish-header h2{display:flex;align-items:center;gap:.72rem}
+.wish-header h2:before,.wish-header h2:after{content:"";width:1.4rem;height:1px;background:#bd9678}
+#close-wishes{position:absolute;right:10px;bottom:calc(50% - 22px);width:44px;border-radius:50%;padding:0}
+#close-wishes svg{width:22px;height:22px}
+.wish-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1.2rem clamp(1rem,4.8vw,1.6rem) max(2.1rem,env(safe-area-inset-bottom));min-height:0;flex:1}
+#write-wish{position:relative;isolation:isolate;background:#fffaf0;border:1px solid #ddc6a9;padding:1.16rem 1.08rem .95rem;box-shadow:0 7px 22px #5b321709;border-radius:.55rem}
+.postmark{position:absolute;display:flex;align-items:center;gap:.55rem;right:.77rem;top:.59rem;pointer-events:none;color:#a45649}
+.postmark span{font:italic .95rem/1 Georgia,serif;letter-spacing:.06em}
+.postmark svg{width:5.1rem;height:2.65rem}
+#write-wish label{position:relative;display:block;font:600 1.03rem/1.6 var(--w-serif);letter-spacing:.04em;color:var(--w-red);width:max-content}
+#write-wish input,#write-wish textarea{appearance:none;background:none;border:0;border-radius:0;width:100%;min-width:0;margin:0 0 .9rem;padding:0;color:var(--w-ink);font:1.025rem/2.12rem -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:block;outline:none;box-sizing:border-box}
+#write-wish input{height:2.6rem;border-bottom:1px solid #decab6}
+#write-wish textarea{height:6.36rem;resize:vertical;min-height:4.24rem;max-height:11rem;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.12rem - 1px),#e1cdb6 calc(2.12rem - 1px),#e1cdb6 2.12rem)}
+#write-wish input:focus,#write-wish textarea:focus{box-shadow:0 1px 0 var(--w-red)}
+#write-wish ::placeholder{color:#8a7367;opacity:1}
+.wish-footer,.wish-heading,.guest-meta{display:flex;justify-content:space-between;align-items:center;gap:.7rem}
+#wish-count{font-size:.87rem;font-variant-numeric:tabular-nums;color:var(--w-muted)}
+#wish-count.over{color:#9c1c21;font-weight:600}
+#wish-send{padding:0 1.15rem;border-radius:1.6rem;background:var(--w-red);color:#fff9ed;font-size:.97rem}
+#wish-send:disabled{opacity:.6;cursor:wait}
+#wish-hint,#wish-feedback,#wish-status{font-size:.875rem;line-height:1.6;margin:.72rem 0 0;color:var(--w-muted)}
+#wish-feedback{color:#306459;font-weight:500}
+#wish-feedback.bad{color:#a12e35}
+.wish-heading{margin:1.2rem 0 .08rem}
+.wish-heading h3{font-size:1.17rem;letter-spacing:.04em}
+#guest-count{font:normal .93rem/1.4 system-ui,sans-serif;letter-spacing:0}
+#wish-refresh{font-size:.9rem;padding:0 .1rem}
+#wish-refresh svg{width:16px;height:16px}
+#wish-status{margin:.7rem 0 0;text-align:center}
+#guest-items article{padding:.96rem 0 1.1rem;border-top:1px solid var(--w-rule)}
+.guest-meta b{font-size:1.01rem;overflow-wrap:anywhere;color:var(--w-red)}
+.guest-meta time{color:var(--w-muted);font-size:.84rem;flex:none;font-variant-numeric:tabular-nums}
+#guest-items p{overflow-wrap:anywhere;white-space:pre-wrap;padding:0;margin:.42rem 0 0;line-height:1.7}
+#wish-more{width:100%;border:1px solid #d8bdac;border-radius:1.5rem;font-size:.93rem}
+.wish-launch button:active,#wish-send:active{transform:scale(.96)}
+@media(max-width:540px){
+  .guest-sheet{top:auto;width:100%;height:92vh;height:92dvh;margin:0;border-radius:1.25rem 1.25rem 0 0}
+  .wish-lane:first-child{width:calc(100% - 10.6rem)}
+}
+@media(max-width:359px){.postmark svg{width:4.1rem}.postmark span{font-size:.85rem}.wish-lane:first-child{width:calc(100% - 10.5rem)}}
+@media(max-height:520px){.guest-sheet{height:100vh;height:100dvh;border-radius:0}.wish-header{min-height:3.1rem}.wish-scroll{padding-top:.7rem}}
+@media(prefers-reduced-motion:no-preference){.guest-sheet[open]{animation:show-wishes .26s ease-out both}@keyframes show-wishes{from{transform:translateY(28px);opacity:.55}to{transform:none;opacity:1}}}
+
+/* Keep the fixed controls clear of section headings. */
+.photo-paper .details{padding-top:calc(4.7rem + env(safe-area-inset-top,0px))}
+.keepsake .announcement{padding-top:max(4.9rem,11%)}
+#puzzle .chalk .quiz-width{padding-top:calc(4.4rem + env(safe-area-inset-top,0px))}
+#solution,#banquet,#stay,#arrive{scroll-margin-top:calc(4.3rem + env(safe-area-inset-top,0px))}
+.wish-tools.reading .wish-lane:nth-child(2){display:none}
+.wish-tools.reading .flying-wish{background:rgba(67,35,38,.77)}
+.wish-lane:first-child{width:max(5rem,calc(100% - var(--tools-space,10.8rem)))}
+.wish-header button:focus:not(:focus-visible){outline:none}
+#write-wish textarea{resize:none}
+@media(max-width:345px){.wish-launch button{font-size:.875rem}#open-wishes{padding:0 .56rem}#write-wish{padding-inline:.9rem}.postmark span{font-size:.82rem}}
+@media(min-width:700px){.photo-paper .details{padding-top:calc(5rem + env(safe-area-inset-top,0px))}}

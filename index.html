@@ -160,6 +160,10 @@
     @media(max-width:300px){.photo-paper .place{grid-template-columns:1fr}.venue-line{justify-content:center}}\n  </style>
   <link rel="stylesheet" href="puzzle-15194ac0.css">
   <script defer src="puzzle-560e4823.js"></script>
+<!-- wishes:head -->
+  <link rel="stylesheet" href="guest-58107d2e.css">
+  <script defer src="guest-b5da4a05.js"></script>
+<!-- wishes:head-end -->
 </head>
 <body>
   <main>
@@ -546,6 +550,7 @@
       if (replayWhenVisible && !document.hidden) replay();
     });
     async function start() {
+      if (document.getElementById("guest-sheet")?.open) return;
       cancelReplay();
       if (movie.error) movie.load();
       if (movie.ended) movie.currentTime = 0;
@@ -586,5 +591,68 @@
     syncSound();
     start();
   </script>
+<!-- wishes:body -->
+<div id="wish-tools" class="wish-tools" hidden>
+    <div id="wish-sky" aria-hidden="true">
+      <div class="wish-lane"></div><div class="wish-lane"></div>
+    </div>
+    <div class="wish-launch">
+      <button type="button" id="open-wishes" aria-label="打开留言板" aria-haspopup="dialog" aria-controls="guest-sheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v10a2.5 2.5 0 0 1-2.5 2.5H11l-5.5 3v-3H5A2.5 2.5 0 0 1 2.5 16V6A2.5 2.5 0 0 1 5 3.5Z"/><path fill="currentColor" stroke="none" d="M12 15c-8-5-4.3-10.5 0-7 4.3-3.5 8 2 0 7Z"/></svg>
+        留言板
+      </button>
+      <button type="button" id="barrage-switch" aria-label="关闭弹幕" aria-pressed="true" title="关闭弹幕">
+        <svg viewBox="0 0 28 25" aria-hidden="true">
+          <rect x="1.5" y="2" width="25" height="21" rx="4" />
+          <text x="14" y="17.3" text-anchor="middle" fill="currentColor" stroke="none" font-size="14">弹</text>
+          <path class="wish-off" d="M3 23 25 2" stroke-width="2.1"/>
+        </svg>
+      </button>
+    </div>
+    <div id="barrage-note" role="status" hidden></div>
+  </div>
+  <dialog id="guest-sheet" class="guest-sheet" aria-labelledby="wish-title">
+    <header class="wish-header">
+      <h2 id="wish-title">婚礼留言板</h2>
+      <button type="button" id="close-wishes" aria-label="关闭留言板" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </header>
+    <div class="wish-scroll" id="wish-scroll">
+      <form id="write-wish" novalidate>
+        <div class="postmark" aria-hidden="true">
+          <span>2027.01.23</span>
+          <svg viewBox="0 0 108 53" fill="none" stroke="currentColor" stroke-width="1.25">
+            <path d="M2 16q9-6 19 0t19 0 19 0 16 0M2 22q9-6 19 0t19 0 19 0 16 0M2 28q9-6 19 0t19 0 19 0 16 0" opacity=".66"/>
+            <g transform="rotate(12 83 26)"><path fill="#fffaf0" stroke-dasharray="1 3.3" stroke-width="2.8" stroke-linecap="round" d="M66 7h33v39H66z"/>
+            <rect x="69.5" y="10.5" width="26" height="32" rx="1.5"/>
+            <path fill="currentColor" stroke="none" d="M82.5 34C65 22 78 14 82.5 22 87 14 100 22 82.5 34Z"/></g>
+          </svg>
+        </div>
+        <label for="wish-name">署名</label>
+        <input type="text" id="wish-name" required autocomplete="off" maxlength="48" placeholder="你的名字或昵称">
+        <label for="wish-message">给新人的祝福</label>
+        <textarea id="wish-message" rows="3" required maxlength="320" placeholder="想对我们说点什么？" aria-describedby="wish-hint wish-count"></textarea>
+        <div class="wish-footer">
+          <span id="wish-count">0 / 160</span>
+          <button type="submit" id="wish-send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10 22 2l-7 20-4.5-8.5L2 10Zm8.5 3.5L22 2"/></svg>
+            送出祝福
+          </button>
+        </div>
+        <p id="wish-hint">署名和祝福将公开展示在留言板和弹幕中。</p>
+        <p id="wish-feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+      <section class="wish-list" aria-labelledby="guest-heading">
+        <div class="wish-heading">
+          <h3 id="guest-heading">大家的祝福 <span id="guest-count"></span></h3>
+          <button type="button" id="wish-refresh" aria-label="刷新留言"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v7h7"/></svg>刷新</button>
+        </div>
+        <p id="wish-status" role="status">正在读取祝福…</p>
+        <div id="guest-items"></div>
+        <button type="button" id="wish-more" hidden>查看更多祝福</button>
+      </section>
+    </div>
+  </dialog>
+
+<!-- wishes:body-end -->
 </body>
 </html>
