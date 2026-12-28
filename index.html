@@ -44,9 +44,15 @@
     button svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     [hidden]{display:none!important}
     .controls{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));display:flex;gap:5px}
-    .info-link{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.45em;min-height:44px;padding:0 .9em;border-radius:2rem;background:rgba(251,245,235,.94);color:var(--wine);text-decoration:none;font-size:.875rem}
-    .info-link svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6}
-    .film[data-expanded] .info-link{display:none}
+    .film .end-guide{position:absolute;inset:auto 0 0;display:flex;justify-content:center;padding:clamp(2.75rem,8vh,5rem) 1rem calc(60px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(253,245,232,.82) 58%,rgba(253,245,232,.96));pointer-events:none}
+    .end-guide a{display:inline-flex;flex-direction:column;align-items:center;gap:.42rem;min-height:44px;padding:.3rem .75rem 0;color:var(--wine);text-decoration:none;letter-spacing:.12em;font:600 1.13rem/1.5 "Songti SC",STSong,"Noto Serif CJK SC",serif;pointer-events:auto;text-shadow:0 1px 5px #fffaf2}
+    .end-guide svg{width:24px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+    .end-guide a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+    @media(prefers-reduced-motion:no-preference){.end-guide a{animation:guide-in .45s ease-out both}.end-guide svg{animation:guide-down 2.1s ease-in-out infinite}}
+    @keyframes guide-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    @keyframes guide-down{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+    @media(max-height:440px){.film .end-guide{padding-top:1rem;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.end-guide a{font-size:1rem}}
+    @media(max-height:440px) and (max-width:400px){.film .end-guide{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}}
     .controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(251,245,235,.94)}
     .prompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5em;white-space:nowrap;padding:.6rem 1rem;border-radius:2rem}
     .sound-on,.film:not(.audible) .sound-on,.audible .sound-off{display:none}
@@ -162,7 +168,7 @@
   <script defer src="puzzle-560e4823.js"></script>
 <!-- wishes:head -->
   <link rel="stylesheet" href="guest-785028d2.css">
-  <script defer src="guest-b1e37324.js"></script>
+  <script defer src="guest-a67f8843.js"></script>
 <!-- wishes:head-end -->
 </head>
 <body>
@@ -171,7 +177,9 @@
       <img src="poster.jpg" alt="" width="540" height="960">
       <video id="movie" src="film.mp4" width="720" height="1280" poster="poster.jpg" autoplay muted playsinline webkit-playsinline x5-playsinline preload="auto" aria-label="婚礼短片《九生九世》"></video>
       <button class="prompt" id="prompt" type="button" hidden>轻点播放</button>
-      <a class="info-link" href="#details">婚礼信息<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></a>
+      <div class="end-guide" id="end-guide" hidden>
+        <a href="#our-story" id="open-invitation">下滑打开请柬<svg viewBox="0 0 24 17" aria-hidden="true"><path d="m5 2 7 5 7-5m-14 7 7 5 7-5"/></svg></a>
+      </div>
       <div class="controls">
         <button id="pause" type="button" aria-label="暂停播放" title="暂停播放" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14m7-14v14" stroke-width="3"/></svg>
@@ -406,7 +414,7 @@
     const previewOrigin = location.protocol === "file:" ? "*" : location.origin;
     for (const link of document.querySelectorAll(".details a")) {
       if (inPreview) link.target = "_top";
-      link.addEventListener("click", () => { cancelReplay(); movie.pause(); });
+      link.addEventListener("click", () => movie.pause());
     }
     const stationRoutes = [{"name":"深圳北站","p":"114.029506,22.609878","km":"10","drive":"20–30","metro":"35–45","route":"在深圳北站乘 4 号线（福田口岸方向），到会展中心换 1 号线（罗湖方向），坐 1 站到岗厦。"},{"name":"深圳站","p":"114.117716,22.531951","km":"8.3","drive":"20–30","metro":"25–35","route":"出站跟随罗湖地铁站指引，乘 1 号线（机场东方向）直达岗厦。"},{"name":"深圳东站","p":"114.119860,22.601897","km":"12","drive":"30–40","metro":"35–45","route":"从深圳东站步行至布吉地铁站，乘 14 号线到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"福田站","p":"114.057201,22.538136","km":"2.6","drive":"10–15","metro":"20–30","route":"在福田站乘 11 号线（红岭南方向），到岗厦北换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"深圳宝安国际机场T3航站楼","p":"113.811840,22.627554","km":"33","drive":"40–60","metro":"60–75","pickup":"从 T3 航站楼到达厅前往地面交通中心，出租车在二楼东侧 13 号门外上车。网约车请按叫车软件提示前往上车点。","route":"按地铁指引前往机场站，乘 11 号线（红岭南方向）到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"}];
     const station = document.querySelector("#station");
@@ -495,6 +503,10 @@
     function showExtent(expanded) {
       film.toggleAttribute("data-expanded", expanded);
       if (expanded) window.scrollTo(0, 0);
+      if (!expanded && openAfterFullscreen) {
+        openAfterFullscreen = false;
+        requestAnimationFrame(scrollToInvitation);
+      }
       const label = expanded ? "退出全屏" : "全屏观看";
       expandButton.title = label;
       expandButton.setAttribute("aria-label", label);
@@ -532,26 +544,39 @@
       soundButton.title = label;
       film.classList.toggle("audible", !movie.muted);
     }
-    let replayTimer = null;
-    let replayWhenVisible = false;
+    const endGuide = document.querySelector("#end-guide");
     let hasStarted = false;
-    function cancelReplay() {
-      clearTimeout(replayTimer);
-      replayTimer = null;
-      replayWhenVisible = false;
+    let openAfterFullscreen = false;
+    function scrollToInvitation() {
+      document.querySelector("#our-story").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
     }
-    function replay() {
-      replayTimer = null;
-      if (!movie.ended || movie.error) return;
-      if (document.hidden) { replayWhenVisible = true; return; }
-      start();
+    function openInvitation() {
+      if (film.hasAttribute("data-expanded")) {
+        openAfterFullscreen = true;
+        expandButton.click();
+      } else {
+        scrollToInvitation();
+      }
     }
-    document.addEventListener("visibilitychange", () => {
-      if (replayWhenVisible && !document.hidden) replay();
+    document.querySelector("#open-invitation").addEventListener("click", event => {
+      event.preventDefault();
+      openInvitation();
     });
-    async function start() {
+    let swipeY = null;
+    film.addEventListener("touchstart", event => {
+      swipeY = !endGuide.hidden && film.hasAttribute("data-expanded") && event.touches.length === 1
+        ? event.touches[0].clientY : null;
+    }, {passive:true});
+    film.addEventListener("touchend", event => {
+      if (swipeY !== null && event.changedTouches.length && swipeY - event.changedTouches[0].clientY > 44 && !endGuide.hidden) openInvitation();
+      swipeY = null;
+    }, {passive:true});
+    async function start(restart = false) {
       if (document.getElementById("guest-sheet")?.open) return;
-      cancelReplay();
+      if (movie.ended && restart !== true) return;
       if (movie.error) movie.load();
       if (movie.ended) movie.currentTime = 0;
       try { await movie.play(); }
@@ -559,30 +584,32 @@
     }
     movie.addEventListener("playing", () => {
       hasStarted = true;
-      cancelReplay();
+      endGuide.hidden = true;
       film.classList.add("has-frame");
       promptButton.hidden = true;
       pauseButton.hidden = false;
     });
     movie.addEventListener("pause", () => promptFor(movie.ended ? "再看一次" : "继续播放"));
     movie.addEventListener("ended", () => {
-      cancelReplay();
-      replayTimer = setTimeout(replay, 5000);
+      endGuide.hidden = false;
+      if (movie.webkitDisplayingFullscreen && movie.webkitExitFullscreen) {
+        try { movie.webkitExitFullscreen(); } catch {}
+      }
       film.classList.remove("has-frame");
       promptFor("再看一次");
     });
     movie.addEventListener("error", () => {
-      cancelReplay();
+      endGuide.hidden = true;
       film.classList.remove("has-frame");
       promptFor("重新加载");
     });
     movie.addEventListener("volumechange", syncSound);
-    promptButton.addEventListener("click", start);
+    promptButton.addEventListener("click", () => start(true));
     pauseButton.addEventListener("click", () => movie.pause());
     soundButton.addEventListener("click", () => {
       movie.muted = !movie.muted;
       syncSound();
-      if (!movie.muted && movie.paused) start();
+      if (!movie.muted && movie.paused && !movie.ended) start();
     });
     document.addEventListener("WeixinJSBridgeReady", () => {
       if (!hasStarted && movie.paused && !movie.ended && !movie.error && movie.currentTime === 0) start();
