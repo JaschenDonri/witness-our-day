@@ -169,7 +169,7 @@
     .traffic .journey>div:first-child{border-top:0;padding-top:.7rem}
     @media(max-width:359px){.photo-paper .place{grid-template-columns:37.5% minmax(0,1fr);gap:.6rem}.place .venue-line strong{font-size:1.06rem}.place .venue-label{font-size:.86rem}.rail-head h2{font-size:1.12rem}.rail-picker{flex-basis:10.7rem}.rail-picker select{padding-left:.55rem}.place .venue-line{gap:.08rem}}
     @media(max-width:300px){.photo-paper .place{grid-template-columns:1fr}.venue-line{justify-content:center}}\n  </style>
-  <link rel="stylesheet" href="puzzle-fbf34045.css">
+  <link rel="stylesheet" href="puzzle-734f62bd.css">
   <script defer src="puzzle-da8ae04c.js"></script>
 <!-- wishes:head -->
   <link rel="stylesheet" href="guest-2a67dd1e.css">
@@ -414,16 +414,20 @@
             <input type="range" id="sweep" min="0" max="360" step="1" value="0" aria-label="调整点 A 在圆上的位置">
           </div>
         </figure>
-        <section class="proof" aria-labelledby="proof-title">
-          <h3 id="proof-title">这颗心是怎么画出来的？</h3>
+        <section class="proof" id="proof" aria-labelledby="proof-title">
+          <span class="classmate tutor" role="img" aria-label="戴圆眼镜的女生拿着爱心教鞭讲题"></span>
+          <h3 id="proof-title">这颗心是<wbr>怎么画出来的？</h3>
           <ol>
-            <li><strong>先找中点 M</strong><p>从 x 轴正方向逆时针转到 OA，记转角为 θ。圆的半径是 2。把 A、P 的对应坐标取平均，就得到 M。</p>
+            <li><strong>先找中点 M</strong><p>从 x 轴正方向逆时针<span class="nowrap">转到 OA，</span>记转角为 θ。圆的<span class="nowrap">半径是 2。</span>把 A、P 的对应坐标取平均，<span class="nowrap">就得到 M。</span></p>
               <div class="math">A = (2 cos θ, 2 sin θ)<br>M = (cos θ, sin θ − 1)</div></li>
-            <li><strong>再把 M 投影到 OA 上</strong><p>沿 OA 的单位向量是 <span class="nowrap">u = (cos θ, sin θ)</span>。把向量 OM 与 u 做点积，就得到投影长度。</p>
+            <li><strong>再把 M 投影到 OA 上</strong><p>沿 OA 的单位向量是 <span class="nowrap">u = (cos θ, sin θ)</span>。<span class="nowrap">把向量 OM</span> 与 u 做点积，就得到投影长度。</p>
               <div class="math">OH = cos² θ + (sin θ − 1) sin θ<br>　　= 1 − sin θ</div></li>
-            <li><strong>让 A 绕圆走一圈</strong><p>因为 1 − sin θ 始终不小于 0，H 就在射线 OA 上。用 r 表示 OH，轨迹的极坐标方程就是</p>
+            <li><strong>让 A 绕圆走一圈</strong><p>因为 1 − sin θ 始终不小于 0，H 就在<span class="nowrap">射线 OA 上。</span>用 r 表示 OH，轨迹的<span class="nowrap">极坐标方程就是</span></p>
               <div class="math polar">r = 1 − sin θ<span>0 ≤ θ ≤ 2π</span></div>
-              <p>A 到达圆的最高点时，H 回到原点 O。A 与 P 重合时，H 也落在 P。两侧的弧线连起来，就是心形线。</p></li>
+              <div class="proof-ending">
+                <span class="classmate sleeper" role="img" aria-label="男生枕着手臂趴在课桌上睡觉"></span>
+                <p>A 到达圆的最高点时，H 回到原点 O。A 与 P 重合时，H 也落在 P。两侧的弧线连起来，<span class="nowrap">就是心形线。</span></p>
+              </div></li>
           </ol>
         </section>
         <section class="quiz-tally" aria-labelledby="tally-title">
