@@ -55,7 +55,10 @@
     .details a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     .date{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:.55em;margin:.9rem 0 1.25rem;font-size:1.0625rem;font-variant-numeric:tabular-nums}
     .date span{white-space:nowrap}
-    .date .weekday{font-size:.875rem;color:var(--wine)}
+    .date{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-weight:400;color:var(--ink);row-gap:.65em;padding-block:.34em}
+    .date .clock-time{display:inline-block;position:relative;margin-inline:.45em .52em}
+    .details .date .clock-time svg{position:absolute;pointer-events:none;left:50%;top:50%;width:calc(100% + 1.12em);height:2.08em;transform:translate(-50%,-50%) rotate(-5deg);overflow:visible;fill:none;stroke:#a3373e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:355px){.date{column-gap:.4em}.date .clock-time{margin-inline:.37em .5em}}
     .place{display:block;position:relative;background:linear-gradient(to right,var(--rule) calc(50% - 12px),transparent calc(50% - 12px) calc(50% + 12px),var(--rule) calc(50% + 12px)) top/100% 1px no-repeat;padding:1.25rem 0 1rem}
     .place::before{content:"";position:absolute;top:0;left:50%;background:#b99670;width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);}
     .place strong{display:block;margin-bottom:.35rem;font:600 1.5rem/1.4 var(--serif);letter-spacing:.06em}
@@ -218,7 +221,7 @@
     <section class="photo-paper" id="details" aria-labelledby="title">
       <div class="details">
       <h1 id="title"><span>请你来见证</span><img src="title-b2bc7dce.jpg" width="1050" height="294" alt="" aria-hidden="true"></h1>
-      <time class="date" datetime="2027-01-23T11:38:00+08:00"><span>2027年1月23日</span><span class="weekday">周六</span><span>中午 11:38</span></time>
+      <time class="date" datetime="2027-01-23T11:38:00+08:00"><span>2027年1月23日</span><span>周六</span><span>中午 <span class="clock-time">11:38<svg aria-hidden="true" focusable="false" viewBox="0 0 72 36" preserveAspectRatio="none"><path d="M55 4.5C43 .4 16 1.6 6.1 10.2C-3.2 18.4 4.4 29.9 21.9 32.4C41.1 35.1 65.9 30 69.4 20.1C73.3 9.3 55 1.5 30.2 4.7"/></svg></span></span></time>
       <div class="visit-group" id="banquet" role="group" aria-label="婚宴信息">
         <section class="place" data-name="福青龙大酒楼" aria-label="婚宴地点">
           <a class="map-card" id="location-pin" href="https://apis.map.qq.com/uri/v1/marker?marker=coord:22.531205,114.068540;title:%E7%A6%8F%E9%9D%92%E9%BE%99%E5%A4%A7%E9%85%92%E6%A5%BC;addr:%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%A6%8F%E7%94%B0%E5%8C%BA%E5%BD%A9%E7%94%B0%E8%B7%AF2010%E5%8F%B7%E4%B8%AD%E6%B7%B1%E8%8A%B1%E5%9B%AD%E5%A4%A7%E5%8E%A65%E5%B1%82&amp;referer=ourday" aria-label="查看福青龙大酒楼的位置">
