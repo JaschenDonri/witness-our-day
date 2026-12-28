@@ -174,14 +174,14 @@
   <script defer src="puzzle-da8ae04c.js"></script>
 <!-- wishes:head -->
   <link rel="stylesheet" href="guest-2a67dd1e.css">
-  <script defer src="guest-83e0af37.js"></script>
+  <script defer src="guest-f4c4fc78.js"></script>
 <!-- wishes:head-end -->
 </head>
 <body>
   <main>
     <div class="film" id="film">
       <img src="poster.jpg?v=d676177c" alt="" width="720" height="1280">
-      <video id="movie" src="film.mp4?v=2d774614" width="720" height="1280" poster="poster.jpg?v=d676177c" autoplay muted playsinline webkit-playsinline x5-playsinline preload="auto" aria-label="婚礼短片《九生九世》"></video>
+      <video id="movie" src="film.mp4?v=2d774614" width="720" height="1280" poster="poster.jpg?v=d676177c" autoplay playsinline webkit-playsinline x5-playsinline preload="auto" aria-label="婚礼短片《九生九世》"></video>
       <button class="prompt" id="prompt" type="button" hidden>轻点播放</button>
       <div class="end-guide" id="end-guide" hidden>
         <a href="#our-story" id="open-invitation">下滑打开请柬<svg viewBox="0 0 24 17" aria-hidden="true"><path d="m5 2 7 5 7-5m-14 7 7 5 7-5"/></svg></a>
@@ -616,12 +616,13 @@
       if (swipeY !== null && event.changedTouches.length && swipeY - event.changedTouches[0].clientY > 44 && !endGuide.hidden) openInvitation();
       swipeY = null;
     }, {passive:true});
+    let playMovie = () => movie.play();
     async function start(restart = false) {
       if (document.getElementById("guest-sheet")?.open) return;
       if (movie.ended && restart !== true) return;
       if (movie.error) movie.load();
       if (movie.ended) movie.currentTime = 0;
-      try { await movie.play(); }
+      try { await playMovie(); }
       catch { if (movie.paused || movie.error) promptFor(movie.error ? "重新加载" : "轻点播放"); }
     }
     movie.addEventListener("playing", () => {
@@ -647,11 +648,10 @@
     });
     promptButton.addEventListener("click", () => start(true));
     pauseButton.addEventListener("click", () => movie.pause());
-    document.addEventListener("WeixinJSBridgeReady", () => {
-      if (!hasStarted && movie.paused && !movie.ended && !movie.error && movie.currentTime === 0) start();
+    // The deferred sound controller handles autoplay before DOMContentLoaded.
+    document.addEventListener("DOMContentLoaded", () => {
+      if (document.getElementById("music-switch").hidden && !hasStarted) start();
     }, {once:true});
-    movie.muted = true;
-    start();
   </script>
 <!-- wishes:body -->
 <div id="wish-tools" class="wish-tools" hidden>
@@ -672,7 +672,7 @@
           <path class="wish-off" d="M3 23 25 2" stroke-width="2.1"/>
         </svg>
       </button>
-      <button type="button" id="music-switch" aria-label="开启音乐" aria-pressed="false" title="开启音乐" hidden>
+      <button type="button" id="music-switch" aria-label="关闭音乐" aria-pressed="true" title="关闭音乐" hidden>
         <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
           <g class="music-rotor">
           <g class="music-notes" fill="currentColor" stroke="none">
