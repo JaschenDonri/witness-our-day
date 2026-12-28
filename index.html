@@ -21,7 +21,6 @@
     .photo-paper{position:relative;isolation:isolate;background:var(--paper);--rule:rgba(119,73,49,.23)}
     .photo-paper::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("paper-0ed3e02f.jpg") center 32%/cover no-repeat}
     .photo-paper .journey .hint,.photo-paper .lot span{color:#57443b}
-    .photo-paper #copy{background:rgba(251,245,235,.68)}
     @media(min-width:600px){
       .photo-paper::before{width:min(100%,max(40rem,78vh));margin-inline:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
     }
@@ -61,13 +60,8 @@
     .place::before{content:"";position:absolute;top:0;left:50%;background:#b99670;width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);}
     .place strong{display:block;margin-bottom:.35rem;font:600 1.5rem/1.4 var(--serif);letter-spacing:.06em}
     .address{display:block;color:var(--ink);line-height:1.55}
-    .actions{display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap}
     .details svg{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
-    .actions>*{display:flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid #ba978b;border-radius:2rem;min-height:46px;padding:.5rem .9rem}
-    .actions .navigate{background:var(--wine);color:#fffaf4;border-color:var(--wine);flex:1.55 0 auto}
-    .actions button{flex:1 0 auto}
-    .actions .navigate:focus-visible{outline-color:var(--wine)}
-    .details a:active,.actions button:active{opacity:.72}
+    .details a:active{opacity:.72}
     .copy-note{margin:.65rem 0 0;color:var(--wine);font-size:.9rem}
     .manual{width:100%;min-height:4.5rem;padding:.5rem;color:var(--ink);background:#fffaf4;font:inherit;border:1px solid var(--rule);border-radius:.45rem}
     .journey{margin:1.5rem 0 0;text-align:left}
@@ -85,7 +79,6 @@
       .details{width:calc(100% - 2rem)}
       .journey>div{grid-template-columns:3.8rem minmax(0,1fr);gap:.5rem}
       .journey dt{gap:.3rem}
-      .actions>*{padding-inline:.65rem}
       .date{font-size:1rem}
     }
     noscript a{color:var(--wine)}
@@ -128,7 +121,38 @@
     .map-caption svg{width:1rem;height:1rem}
     @media(max-width:359px){.photo-paper .place{gap:.65rem;grid-template-columns:40% 1fr}.place .venue strong{font-size:1.15rem}.place .address{font-size:.94rem}}
     @media(max-width:300px){.photo-paper .place{grid-template-columns:1fr}.place .venue{text-align:center}.place .venue strong{white-space:normal}}
-  </style>
+    .photo-paper::before{bottom:auto;height:min(100%,max(47rem,100vh));height:min(100%,max(47rem,100dvh))}
+    .photo-paper::after{content:"";pointer-events:none;position:absolute;inset:0 0 auto;height:min(100%,max(47rem,100vh));height:min(100%,max(47rem,100dvh));z-index:-1;background:linear-gradient(transparent 48%,var(--paper) 100%)}
+    .photo-paper .place{grid-template-columns:39% minmax(0,1fr);gap:clamp(.75rem,3.8vw,1.2rem);padding:1.05rem 0}
+    .place .venue-label{color:#775746;font-size:.875rem;line-height:1.35}
+    .place .venue-line{display:flex;align-items:center;gap:.18rem;margin:.06rem 0 .12rem}
+    .place .venue-line strong{color:var(--wine);margin:0;font-size:clamp(1.12rem,5.2vw,1.38rem);letter-spacing:.01em;white-space:normal}
+    .venue-copy{position:relative;flex:none;padding:0;display:grid;place-items:center;background:transparent;width:2rem;height:2.2rem}
+    .venue-copy::before{content:"";position:absolute;inset:-4px -5px}
+    .venue-copy svg{width:1.12rem;height:1.12rem}
+    .venue-copy:active{opacity:.6}
+    .venue-copy.done{color:#38664e}
+    .venue-copy.done .copy-shape,.venue-copy:not(.done) .copy-done{display:none}
+    .copy-note{margin-top:.25rem;font-size:.875rem}
+    .place .manual{margin:.45rem 0 0}
+    .details .from-hotel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25em .6em;margin:.05rem 0 1.15rem;color:#61493d;font-size:.94rem}
+    .details .from-hotel a,.rail-info a{color:var(--wine);text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#b59183}
+    .rail-info,.traffic{padding:1.15rem 0;border-top:1px solid var(--rule);text-align:left}
+    .details h2{font:600 1.21rem/1.45 var(--serif);letter-spacing:.03em;color:var(--wine);margin:0}
+    .rail-head{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+    .rail-picker{position:relative;flex:1 0 9.8rem;max-width:13rem}
+    .rail-picker select{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:44px;background:#fffaf1dd;border:1px solid #bc9986;border-radius:.65rem;padding:.45rem 1.7rem .45rem .8rem;font:inherit;color:var(--wine);cursor:pointer}
+    .rail-picker:after{content:"";position:absolute;right:.82rem;top:calc(50% - .34em);width:.48em;height:.48em;transform:rotate(45deg);border:solid var(--wine);border-width:0 1.5px 1.5px 0;pointer-events:none}
+    .route-facts{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;margin-top:.85rem;line-height:1.45}
+    .route-facts b{color:var(--wine);font-weight:500}
+    .rail-info p{margin:.32rem 0 0;line-height:1.65;font-size:.95rem;color:#57443b}
+    .rail-info .rail-tip{font-size:.875rem;margin-top:.67rem;color:#735c50}
+    .rail-info .to-door{font-weight:500;color:var(--wine)}
+    .traffic{padding-bottom:0}
+    .traffic .journey{margin:0}
+    .traffic .journey>div:first-child{border-top:0;padding-top:.7rem}
+    @media(max-width:359px){.photo-paper .place{grid-template-columns:37.5% minmax(0,1fr);gap:.6rem}.place .venue-line strong{font-size:1.06rem}.place .venue-label{font-size:.86rem}.rail-head h2{font-size:1.12rem}.rail-picker{flex-basis:9rem}.rail-picker select{padding-left:.55rem}.place .venue-line{gap:.08rem}}
+    @media(max-width:300px){.photo-paper .place{grid-template-columns:1fr}.venue-line{justify-content:center}}\n  </style>
 </head>
 <body>
   <main>
@@ -193,26 +217,50 @@
       <div class="details">
       <h1 id="title"><span>请你来见证</span><img src="title-b2bc7dce.jpg" width="1050" height="294" alt="" aria-hidden="true"></h1>
       <time class="date" datetime="2027-01-23T11:00:00+08:00"><span>2027年1月23日</span><span class="weekday">周六</span><span>中午 11:00</span></time>
-      <div class="place">
-        <a class="map-card" id="location-pin" href="https://apis.map.qq.com/uri/v1/marker?marker=coord:22.531205,114.068540;title:%E7%A6%8F%E9%9D%92%E9%BE%99%E5%A4%A7%E9%85%92%E6%A5%BC;addr:%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%A6%8F%E7%94%B0%E5%8C%BA%E5%BD%A9%E7%94%B0%E8%B7%AF2010%E5%8F%B7%E4%B8%AD%E6%B7%B1%E8%8A%B1%E5%9B%AD%E5%A4%A7%E5%8E%A65%E5%B1%82&amp;referer=ourday" aria-label="查看福青龙大酒楼位置，岗厦地铁站 E 口向南约 200 米">
-          <img class="venue-map" src="venue-e2216f96.png" alt="福青龙大酒楼高德地图，位于彩田路东侧、保福二路北侧" width="236" height="168" decoding="async">
+      <section class="place" data-name="福青龙大酒楼" aria-label="婚宴地点">
+        <a class="map-card" id="location-pin" href="https://apis.map.qq.com/uri/v1/marker?marker=coord:22.531205,114.068540;title:%E7%A6%8F%E9%9D%92%E9%BE%99%E5%A4%A7%E9%85%92%E6%A5%BC;addr:%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%A6%8F%E7%94%B0%E5%8C%BA%E5%BD%A9%E7%94%B0%E8%B7%AF2010%E5%8F%B7%E4%B8%AD%E6%B7%B1%E8%8A%B1%E5%9B%AD%E5%A4%A7%E5%8E%A65%E5%B1%82&amp;referer=ourday" aria-label="查看福青龙大酒楼的位置">
+          <img class="venue-map" src="venue-e2216f96.png" alt="福青龙大酒楼地图" width="236" height="168" decoding="async">
           <span class="map-caption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>查看位置</span>
         </a>
         <div class="venue">
-          <strong>福青龙大酒楼</strong>
+          <div class="venue-label">婚宴 · 岗厦站 E 口</div>
+          <div class="venue-line"><strong>福青龙大酒楼</strong><button class="venue-copy" type="button" aria-label="复制福青龙大酒楼地址" title="复制福青龙大酒楼地址" hidden><svg class="copy-shape" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg><svg class="copy-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
           <span class="address"><span>深圳市福田区</span><span>彩田路2010号</span><span>中深花园大厦5层</span></span>
+          <div role="status" aria-live="polite" class="copy-note" hidden></div>
+          <textarea class="manual" readonly aria-label="婚宴地点和地址" hidden></textarea>
         </div>
-      </div>
-      <div class="actions">
-        <a class="navigate" href="https://uri.amap.com/navigation?to=114.068540,22.531205,福青龙大酒楼&amp;mode=car&amp;src=wedding_invitation&amp;callnative=1">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>高德地图导航
+      </section>
+      <section class="place" data-name="深圳温德姆至尊酒店" aria-label="住宿地点">
+        <a class="map-card" id="hotel-pin" href="https://apis.map.qq.com/uri/v1/marker?marker=coord:22.533556,114.067663;title:%E6%B7%B1%E5%9C%B3%E6%B8%A9%E5%BE%B7%E5%A7%86%E8%87%B3%E5%B0%8A%E9%85%92%E5%BA%97;addr:%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%A6%8F%E7%94%B0%E5%8C%BA%E5%BD%A9%E7%94%B0%E8%B7%AF2009%E5%8F%B7%E7%80%9A%E6%A3%AE%E5%A4%A7%E5%8E%A6%E9%A6%96%E5%B1%82%E5%A4%A7%E5%A0%82&amp;referer=ourday" aria-label="查看深圳温德姆至尊酒店的位置">
+          <img class="venue-map" src="hotel-4d4f16d5.png" alt="深圳温德姆至尊酒店地图" width="236" height="168" decoding="async">
+          <span class="map-caption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>查看位置</span>
         </a>
-        <button id="copy" type="button" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg><span>复制地址</span>
-        </button>
-      </div>
-      <div role="status" class="copy-note" hidden>请长按下方地址复制</div>
-      <textarea class="manual" readonly aria-label="酒楼名称和地址" hidden></textarea>
+        <div class="venue">
+          <div class="venue-label">住宿 · 岗厦站 D 口</div>
+          <div class="venue-line"><strong>温德姆至尊酒店</strong><button class="venue-copy" type="button" aria-label="复制深圳温德姆至尊酒店地址" title="复制深圳温德姆至尊酒店地址" hidden><svg class="copy-shape" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg><svg class="copy-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+          <span class="address"><span>深圳市福田区</span><span>彩田路2009号</span><span>瀚森大厦首层大堂</span></span>
+          <div role="status" aria-live="polite" class="copy-note" hidden></div>
+          <textarea class="manual" readonly aria-label="住宿地点和地址" hidden></textarea>
+        </div>
+      </section>
+      <p class="from-hotel">酒店到酒楼约 440 米，步行约 6 分钟<a href="https://uri.amap.com/navigation?from=114.067663,22.533556,深圳温德姆至尊酒店&amp;to=114.068540,22.531205,福青龙大酒楼&amp;mode=walk&amp;src=wedding_invitation&amp;callnative=1">步行路线</a></p>
+      <section class="rail-info" aria-labelledby="arrive">
+        <div class="rail-head">
+          <h2 id="arrive">从车站到酒店</h2>
+          <label class="rail-picker"><select id="station" aria-label="选择到达的火车站">
+          <optgroup label="高铁及普速车站"><option value="0">深圳北站</option><option value="1">福田站</option><option value="2">深圳站（罗湖）</option><option value="3">深圳东站</option><option value="4">深圳坪山站</option><option value="5">光明城站</option><option value="6">平湖站</option></optgroup><optgroup label="城际车站"><option value="7">深圳机场站</option><option value="8">深圳机场北站</option><option value="9">福海西站</option><option value="10">沙井西站</option></optgroup>
+          </select></label>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="route-facts"><b>打车</b><span id="taxi">约 10 公里 · 20–30 分钟</span></div>
+          <div class="route-facts"><b>地铁</b><span id="duration">约 35–45 分钟</span><a id="rail-map" href="https://uri.amap.com/navigation?from=114.029506,22.609878,深圳北站&amp;to=114.067663,22.533556,深圳温德姆至尊酒店&amp;mode=bus&amp;src=wedding_invitation&amp;callnative=1">查看路线</a></div>
+          <p id="rail-route">在深圳北站乘 4 号线（福田口岸方向），到会展中心换 1 号线（罗湖方向），坐 1 站到岗厦。</p>
+        </div>
+        <p class="to-door">岗厦站 D 口出站，步行约 3 分钟到酒店。</p>
+        <p class="rail-tip">车程为估算，未计等车时间。请以出发时的路况和班次为准。</p>
+      </section>
+      <section class="traffic" aria-labelledby="banquet-traffic">
+      <h2 id="banquet-traffic">婚宴交通与停车</h2>
       <dl class="journey" aria-label="交通与停车">
         <div>
           <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M9 6h6M9 18l-3 4m9-4 3 4M8 21h8M9 14.5h.1m5.9 0h.1"/></svg>地铁</dt>
@@ -237,6 +285,7 @@
           </dd>
         </div>
       </dl>
+      </section>
       </div>
     </section>
   </main>
@@ -253,72 +302,87 @@
       if (inPreview) link.target = "_top";
       link.addEventListener("click", () => { cancelReplay(); movie.pause(); });
     }
-    const pin = document.querySelector("#location-pin");
-    let locationPending = false;
-    pin.addEventListener("click", event => {
-      if (locationPending) { event.preventDefault(); return; }
-      const bridge = window.WeixinJSBridge;
-      if (inPreview || !/MicroMessenger/i.test(navigator.userAgent) ||
-          !bridge || typeof bridge.invoke !== "function") return;
-      event.preventDefault();
-      const [latitude, longitude] = new URL(pin.href).searchParams.get("marker")
-        .split(";")[0].slice(6).split(",").map(Number);
-      const venue = {
-        latitude, longitude, scale: 17,
-        name: document.querySelector(".venue strong").textContent,
-        address: document.querySelector(".address").textContent,
-        infoUrl: pin.href
-      };
-      locationPending = true;
-      let done = false;
-      function finish(fallback) {
-        if (done) return;
-        done = true;
-        locationPending = false;
-        clearTimeout(watchdog);
-        document.removeEventListener("visibilitychange", onHide);
-        window.removeEventListener("pagehide", onHide);
-        if (fallback && !document.hidden) location.assign(pin.href);
-      }
-      function onHide(evt) { if (evt.type === "pagehide" || document.hidden) finish(false); }
-      const watchdog = setTimeout(() => finish(true), 1500);
-      document.addEventListener("visibilitychange", onHide);
-      window.addEventListener("pagehide", onHide, {once:true});
-      try {
-        bridge.invoke("openLocation", venue, result => {
-          const status = result && (result.err_msg || result.errMsg) || "";
-          finish(!/:(ok|cancel)/i.test(status));
-        });
-      } catch { finish(true); }
-    });
-    const copyButton = document.querySelector("#copy");
-    const copyLabel = copyButton.querySelector("span");
-    const addressBox = document.querySelector(".manual");
-    const copyNote = document.querySelector(".copy-note");
-    const destination = document.querySelector(".place strong").textContent + "，" + document.querySelector(".address").textContent;
-    copyButton.hidden = false;
-    let clearCopy;
-    copyButton.addEventListener("click", async () => {
-      clearTimeout(clearCopy);
-      let copied = false;
-      try {
-        await navigator.clipboard.writeText(destination);
-        copied = true;
-      } catch {
-        addressBox.value = destination;
-        addressBox.hidden = false;
-        addressBox.focus({preventScroll:true});
-        addressBox.select();
-        addressBox.setSelectionRange(0, destination.length);
-        try { copied = document.execCommand("copy"); } catch {}
-      }
-      copyNote.hidden = addressBox.hidden = copied;
-      if (copied) {
-        copyButton.focus({preventScroll:true});
-        copyLabel.textContent = "已复制";
-        clearCopy = setTimeout(() => { copyLabel.textContent = "复制地址"; }, 2200);
-      }
-    });
+    const stationRoutes = [{"name":"深圳北站","p":"114.029506,22.609878","km":"10","drive":"20–30","metro":"35–45","route":"在深圳北站乘 4 号线（福田口岸方向），到会展中心换 1 号线（罗湖方向），坐 1 站到岗厦。"},{"name":"福田站","p":"114.057201,22.538136","km":"2.6","drive":"10–15","metro":"20–30","route":"在福田站乘 11 号线（岗厦北方向），到岗厦北换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"深圳站","p":"114.117716,22.531951","km":"8.3","drive":"20–30","metro":"25–35","route":"出站跟随罗湖地铁站指引，乘 1 号线（机场东方向）直达岗厦。"},{"name":"深圳东站","p":"114.119860,22.601897","km":"12","drive":"30–40","metro":"35–45","route":"从深圳东站步行至布吉地铁站，乘 14 号线到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"深圳坪山站","p":"114.327179,22.707317","km":"43","drive":"60–80","metro":"80–95","route":"从坪山地铁站乘 16 号线到坪山围，换 14 号线到岗厦北，再换 10 号线（福田口岸方向）坐 1 站到岗厦。"},{"name":"光明城站","p":"113.954945,22.732419","km":"34","drive":"55–75","metro":"80–95","route":"从光明城地铁站乘 13 号线到深大，换 1 号线（罗湖方向）到岗厦。"},{"name":"平湖站","p":"114.124636,22.692304","km":"25","drive":"40–55","metro":"60–75","route":"步行至平湖地铁站，乘 10 号线（福田口岸方向）直达岗厦。"},{"name":"深圳机场站","p":"113.813803,22.624026","km":"33","drive":"40–55","metro":"60–75","route":"从机场地铁站乘 11 号线到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"深圳机场北站","p":"113.798345,22.651215","km":"36","drive":"45–65","metro":"60–75","route":"从机场北地铁站乘 11 号线到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"福海西站","p":"113.789610,22.689957","km":"45","drive":"50–70","metro":"80–95","route":"从福海西地铁站乘 12 号线到福永，换 11 号线到岗厦北，再换 10 号线（福田口岸方向）坐 1 站到岗厦。"},{"name":"沙井西站","p":"113.793394,22.733508","km":"55","drive":"60–85","metro":"105–125","route":"步行至蚝乡地铁站，乘 12 号线到福永，换 11 号线到岗厦北，再换 10 号线（福田口岸方向）到岗厦。步行较多，带行李建议打车。"}];
+    const station = document.querySelector("#station");
+    function showRoute() {
+      const item = stationRoutes[Number(station.value)] || stationRoutes[0];
+      document.querySelector("#taxi").textContent = "约 " + item.km + " 公里 · " + item.drive + " 分钟";
+      document.querySelector("#duration").textContent = "约 " + item.metro + " 分钟";
+      document.querySelector("#rail-route").textContent = item.route;
+      document.querySelector("#rail-map").href = "https://uri.amap.com/navigation?from=" + item.p + "," + encodeURIComponent(item.name) + "&to=114.067663,22.533556," + encodeURIComponent("深圳温德姆至尊酒店") + "&mode=bus&src=wedding_invitation&callnative=1";
+    }
+    station.addEventListener("change", showRoute);
+    window.addEventListener("pageshow", showRoute);
+    showRoute();
+    for (const place of document.querySelectorAll(".place")) {
+      const pin = place.querySelector(".map-card");
+      const placeName = place.dataset.name;
+      const address = place.querySelector(".address").textContent;
+      const copyButton = place.querySelector(".venue-copy");
+      const copyNote = place.querySelector(".copy-note");
+      const addressBox = place.querySelector(".manual");
+      copyButton.hidden = false;
+      let clearCopy;
+      copyButton.addEventListener("click", async () => {
+        clearTimeout(clearCopy);
+        const destination = placeName + "，" + address;
+        let copied = false;
+        try { await navigator.clipboard.writeText(destination); copied = true; }
+        catch {
+          addressBox.value = destination;
+          addressBox.hidden = false;
+          addressBox.focus({preventScroll:true});
+          addressBox.select();
+          addressBox.setSelectionRange(0,destination.length);
+          try { copied = document.execCommand("copy"); } catch {}
+        }
+        addressBox.hidden = copied;
+        copyNote.textContent = copied ? "地址已复制" : "请长按下方地址复制";
+        copyNote.hidden = false;
+        copyButton.classList.toggle("done",copied);
+        if (copied) {
+          copyButton.focus({preventScroll:true});
+          clearCopy = setTimeout(() => {copyButton.classList.remove("done");copyNote.hidden=true;},1800);
+        }
+      });
+      let locationPending = false;
+      pin.addEventListener("click", event => {
+        if (locationPending) { event.preventDefault(); return; }
+        const bridge = window.WeixinJSBridge;
+        if (inPreview || !/MicroMessenger/i.test(navigator.userAgent) ||
+            !bridge || typeof bridge.invoke !== "function") return;
+        event.preventDefault();
+        const [latitude, longitude] = new URL(pin.href).searchParams.get("marker")
+          .split(";")[0].slice(6).split(",").map(Number);
+        const venue = {
+          latitude, longitude, scale: 17,
+          name: placeName,
+          address: address,
+          infoUrl: pin.href
+        };
+        locationPending = true;
+        let done = false;
+        function finish(fallback) {
+          if (done) return;
+          done = true;
+          locationPending = false;
+          clearTimeout(watchdog);
+          document.removeEventListener("visibilitychange", onHide);
+          window.removeEventListener("pagehide", onHide);
+          if (fallback && !document.hidden) location.assign(pin.href);
+        }
+        function onHide(evt) { if (evt.type === "pagehide" || document.hidden) finish(false); }
+        const watchdog = setTimeout(() => finish(true), 1500);
+        document.addEventListener("visibilitychange", onHide);
+        window.addEventListener("pagehide", onHide, {once:true});
+        try {
+          bridge.invoke("openLocation", venue, result => {
+            const status = result && (result.err_msg || result.errMsg) || "";
+            finish(!/:(ok|cancel)/i.test(status));
+          });
+        } catch { finish(true); }
+      });
+    }
     function showExtent(expanded) {
       film.toggleAttribute("data-expanded", expanded);
       if (expanded) window.scrollTo(0, 0);
