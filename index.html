@@ -56,6 +56,12 @@
     @media(max-height:440px) and (max-width:400px){.film .end-guide{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}}
     .controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(251,245,235,.94)}
     .prompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5em;white-space:nowrap;padding:.6rem 1rem;border-radius:2rem}
+    .sound-advice{display:none;position:absolute;left:50%;transform:translateX(-50%);align-items:center;gap:.45em;white-space:nowrap;pointer-events:none;user-select:none;padding:.47em .95em;border:1px solid #fff5df4a;border-radius:2rem;background:rgba(57,35,30,.78);color:#fff8ea;font-size:.91rem;line-height:1.45;letter-spacing:.05em}
+    .sound-advice svg{width:1.16em;height:1.16em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .film[data-advice="intro"] .sound-advice{display:flex;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));animation:sound-out 4.8s ease-out forwards}
+    .film[data-advice="paused"] .prompt:not([hidden]) + .sound-advice{display:flex;top:calc(50% + 2.05rem)}
+    @keyframes sound-out{0%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+    @media(prefers-reduced-motion:reduce){.film[data-advice="intro"] .sound-advice{animation-timing-function:step-end}}
     .details a{color:var(--wine);text-decoration:none}
     .details a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     .date{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:.55em;margin:.9rem 0 1.25rem;font-size:1.0625rem;font-variant-numeric:tabular-nums}
@@ -174,7 +180,7 @@
   <script defer src="puzzle-da8ae04c.js"></script>
 <!-- wishes:head -->
   <link rel="stylesheet" href="guest-2a67dd1e.css">
-  <script defer src="guest-f4c4fc78.js"></script>
+  <script defer src="guest-3abd5c51.js"></script>
 <!-- wishes:head-end -->
 </head>
 <body>
@@ -183,6 +189,10 @@
       <img src="poster.jpg?v=d676177c" alt="" width="720" height="1280">
       <video id="movie" src="film.mp4?v=2d774614" width="720" height="1280" poster="poster.jpg?v=d676177c" autoplay playsinline webkit-playsinline x5-playsinline preload="auto" aria-label="婚礼短片《九生九世》"></video>
       <button class="prompt" id="prompt" type="button" hidden>轻点播放</button>
+      <div class="sound-advice" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg>
+        建议打开声音观看
+      </div>
       <div class="end-guide" id="end-guide" hidden>
         <a href="#our-story" id="open-invitation">下滑打开请柬<svg viewBox="0 0 24 17" aria-hidden="true"><path d="m5 2 7 5 7-5m-14 7 7 5 7-5"/></svg></a>
       </div>
