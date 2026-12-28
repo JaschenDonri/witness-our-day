@@ -179,8 +179,8 @@
   <link rel="stylesheet" href="puzzle-3a129861.css">
   <script defer src="puzzle-da8ae04c.js"></script>
 <!-- wishes:head -->
-  <link rel="stylesheet" href="guest-41e079b9.css">
-  <script defer src="guest-4416ddaf.js"></script>
+  <link rel="stylesheet" href="guest-29bdaca8.css">
+  <script defer src="guest-8f828878.js"></script>
 <!-- wishes:head-end -->
 </head>
 <body>
@@ -676,7 +676,7 @@
         </svg>
         <span id="wish-offer" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17S2 12 2 6.9C2 2.2 8 1.5 10 5.7c2-4.2 8-3.5 8 1.2C18 12 10 17 10 17Z"/></svg>给新人送上祝福</span>
       </button>
-      <button type="button" id="barrage-switch" aria-label="关闭弹幕" aria-pressed="true" title="关闭弹幕">
+      <button type="button" id="barrage-switch" aria-label="打开弹幕" aria-pressed="false" title="打开弹幕">
         <svg viewBox="0 0 28 25" aria-hidden="true">
           <rect x="1.5" y="2" width="25" height="21" rx="4" />
           <text x="14" y="17.3" text-anchor="middle" fill="currentColor" stroke="none" font-size="14">弹</text>
@@ -731,6 +731,10 @@
     </header>
     <div class="wish-scroll" id="wish-scroll">
       <form id="write-wish" novalidate>
+        <div id="wish-editing" hidden>
+          <span>编辑我的祝福</span>
+          <button id="wish-cancel" type="button">取消编辑</button>
+        </div>
         <div class="sign-line">
           <label for="wish-name" class="blackboard-type chalk-name">署名</label>
           <input type="text" id="wish-name" required autocomplete="off" maxlength="48" placeholder="你的名字或昵称">
@@ -747,7 +751,7 @@
           <span id="wish-count">0 / 160</span>
           <button type="submit" id="wish-send">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10 22 2l-7 20-4.5-8.5L2 10Zm8.5 3.5L22 2"/></svg>
-            送出祝福
+            <span id="wish-action">送出祝福</span>
           </button>
         </div>
         <p id="wish-hint">署名和祝福将公开展示在留言板和弹幕中。</p>
