@@ -158,6 +158,8 @@
     .traffic .journey>div:first-child{border-top:0;padding-top:.7rem}
     @media(max-width:359px){.photo-paper .place{grid-template-columns:37.5% minmax(0,1fr);gap:.6rem}.place .venue-line strong{font-size:1.06rem}.place .venue-label{font-size:.86rem}.rail-head h2{font-size:1.12rem}.rail-picker{flex-basis:10.7rem}.rail-picker select{padding-left:.55rem}.place .venue-line{gap:.08rem}}
     @media(max-width:300px){.photo-paper .place{grid-template-columns:1fr}.venue-line{justify-content:center}}\n  </style>
+  <link rel="stylesheet" href="puzzle-15194ac0.css">
+  <script defer src="puzzle-560e4823.js"></script>
 </head>
 <body>
   <main>
@@ -296,6 +298,96 @@
           <p class="rail-tip">车程为估算，未计等车时间。请以出发时的路况和班次为准。</p>
         </section>
       </div>
+      </div>
+    </section>
+<a class="secret-invite" href="#puzzle" aria-controls="puzzle">
+      <span>下滑解锁彩蛋</span>
+      <svg aria-hidden="true" width="24" height="19" viewBox="0 0 24 19"><path d="m5 3 7 6 7-6M5 10l7 6 7-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/></svg>
+    </a>
+    <section id="puzzle" class="secret" aria-labelledby="puzzle-title">
+      <div class="chalk">
+        <div class="quiz-width">
+          <header class="chalk-head">
+            <h2 id="puzzle-title">回到影片的第一秒</h2>
+            <svg class="airplane" aria-hidden="true" viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 35c15 7 36-1 40-14 2-10-17-4-8 6 11 11 32 7 50-6" stroke-dasharray="3 4" stroke-width="1.3"/>
+              <path d="m89 16 39-12-13 31-11-12-7 7 2-10-10-4 39-12-24 19m-5-3 29-16" stroke-width="1.5"/>
+            </svg>
+          </header>
+          <div class="board-question">
+            <img class="board-print" src="board-530e7bc5.jpg" width="1080" height="884" loading="lazy" decoding="async" alt="弦中点的投影轨迹。已知圆 O 的方程为 x² + y² = 4，定点 P(0, −2) 在圆上。点 A 沿圆周运动，M 是线段 PA 的中点。设 H 是 M 在直线 OA 上的投影，求点 H 的轨迹。">
+            <p class="board-fallback" hidden>已知圆 O 的方程为 x² + y² = 4，定点 P(0, −2) 在圆上。点 A 沿圆周运动，M 是线段 PA 的中点。设 H 是 M 在直线 OA 上的投影，求点 H 的轨迹。</p>
+          </div>
+          <div class="question-line" id="which-curve">同桌，你觉得 H 会画出什么？</div>
+          <div class="answers" role="group" aria-labelledby="which-curve">
+            <button type="button" data-letter="A"><b>A</b>圆</button>
+            <button type="button" data-letter="B"><b>B</b>椭圆</button>
+            <button type="button" data-letter="C"><b>C</b>心形线</button>
+            <button type="button" data-letter="D"><b>D</b>双纽线</button>
+          </div>
+          <p id="quiz-notice">选一项揭晓答案 · 本浏览器仅统计首次作答</p>
+          <noscript>请启用 JavaScript 后参与答题。</noscript>
+        </div>
+        <div class="chalk-shelf" aria-hidden="true"><i></i><i></i></div>
+      </div>
+      <div class="quiz-width solution" id="solution" hidden>
+        <header class="reveal-head">
+          <p id="verdict" role="status"></p>
+          <h2 tabindex="-1" id="reveal-title">原来，第一秒就藏了一颗心。</h2>
+        </header>
+        <figure class="heart-lab" aria-label="心形线作图">
+          <svg id="locus" viewBox="0 0 340 280" role="img" aria-label="点 A 在圆上运动，中点 M 在 OA 上的投影 H 画出心形线。">
+            <defs>
+              <pattern id="paper-grid" width="16" height="16" patternUnits="userSpaceOnUse" x="10" y="7">
+                <circle cx="1" cy="1" r=".9" fill="#bb9774" opacity=".36"/>
+              </pattern>
+            </defs>
+            <rect width="340" height="280" fill="url(#paper-grid)"/>
+            <g class="guide-strokes" stroke="#c8ac8d" stroke-width=".95" fill="none">
+              <path id="axes"/>
+            </g>
+            <path id="heart-bg" fill="#c44852" fill-opacity=".09" stroke="#d5a49a" stroke-width="1.2" stroke-dasharray="2 4"/>
+            <g id="construction">
+              <circle id="orbit" stroke="#608c80" stroke-width="1.5" fill="none"/>
+              <path id="radius-oa" fill="none" stroke="#608c80" stroke-width="1.55"/>
+              <path id="chord-pa" fill="none" stroke="#a66f28" stroke-width="1.6"/>
+              <path id="projection" fill="none" stroke="#8e4c3d" stroke-width="1.35" stroke-dasharray="4 3"/>
+              <path id="right-angle" fill="none" stroke="#8e4c3d"/>
+            </g>
+            <path id="heart-line" fill="none" stroke="#a33142" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="curve-labels" class="curve-labels"></g>
+          </svg>
+          <div class="lab-buttons">
+            <button type="button" id="redraw"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1.5 6M4 4v7h7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>再画一次</button>
+          </div>
+          <div id="scrub-area">
+            <label for="sweep">拖动滑块，看看 A、M 和 H 怎么移动</label>
+            <input type="range" id="sweep" min="0" max="360" step="1" value="0" aria-label="调整点 A 在圆上的位置">
+          </div>
+        </figure>
+        <section class="proof" aria-labelledby="proof-title">
+          <h3 id="proof-title">这颗心是怎么画出来的？</h3>
+          <ol>
+            <li><strong>先找中点 M</strong><p>从 x 轴正方向逆时针转到 OA，记转角为 θ。圆的半径是 2。把 A、P 的对应坐标取平均，就得到 M。</p>
+              <div class="math">A = (2 cos θ, 2 sin θ)<br>M = (cos θ, sin θ − 1)</div></li>
+            <li><strong>再把 M 投影到 OA 上</strong><p>沿 OA 的单位向量是 <span class="nowrap">u = (cos θ, sin θ)</span>。把向量 OM 与 u 做点积，就得到投影长度。</p>
+              <div class="math">OH = cos² θ + (sin θ − 1) sin θ<br>　　= 1 − sin θ</div></li>
+            <li><strong>让 A 绕圆走一圈</strong><p>因为 1 − sin θ 始终不小于 0，H 就在射线 OA 上。用 r 表示 OH，轨迹的极坐标方程就是</p>
+              <div class="math polar">r = 1 − sin θ<span>0 ≤ θ ≤ 2π</span></div>
+              <p>A 到达圆的最高点时，H 回到原点 O。A 与 P 重合时，H 也落在 P。两侧的弧线连起来，就是心形线。</p></li>
+          </ol>
+        </section>
+        <section class="quiz-tally" aria-labelledby="tally-title">
+          <div class="tally-head"><h3 id="tally-title">大家怎么选？</h3><button type="button" id="refresh-tally">刷新统计</button></div>
+          <p id="tally-total" aria-live="polite">正在读取答题统计…</p>
+          <div id="tally-bars" hidden></div>
+          <p id="tally-note"></p>
+        </section>
+        <div class="last-note">
+          <svg aria-hidden="true" width="120" height="30" viewBox="0 0 118 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"><path d="M1 15C25 14 47 16 58 21C83 0 63 0 59 11C53 0 38 4 58 21C69 16 92 14 117 15"/></svg>
+          <p>这一次，换我们等你。<br>一月二十三日，婚礼见。</p>
+          <a href="#details">回到婚礼信息</a>
+        </div>
       </div>
     </section>
   </main>
