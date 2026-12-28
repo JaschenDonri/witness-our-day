@@ -108,19 +108,20 @@
     .happiness{position:absolute;right:6.4%;width:23%;aspect-ratio:368/375;top:0;transform:translateY(-64%);background:linear-gradient(to bottom,#7f303c 64%,#fff2dc 64%);font-size:0;pointer-events:none;-webkit-mask:url("xi-c6d4bdf4.png") center/contain no-repeat;mask:url("xi-c6d4bdf4.png") center/contain no-repeat}
     .between-photos{position:relative;padding:7.8% 0 8.3%}
     .little-fish{display:block;width:30%;margin:0 auto 3.6%;color:#b67b52}
-    .between-photos p{color:#623b36;font:500 clamp(1.01rem,4.35vw,1.35rem)/1.94 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;letter-spacing:.11em}
+    .between-photos p,.letter-verse p,.last-note p{font:500 clamp(1.01rem,4.35vw,1.35rem)/1.94 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;letter-spacing:.11em}
+    .between-photos p,.letter-verse{color:#623b36}
     .keepsake .photo-print{width:87%;margin:0 auto;background:#fffdf7;padding:1.65%;box-shadow:0 2px 5px #714a2a12,0 8px 22px #714a2a11;transform:rotate(-1.75deg)}
     .photo-print::before,.photo-print::after{content:"";position:absolute;width:19%;height:8%;background:rgba(220,188,141,.55);clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,97% 60%,100% 80%,99% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%)}
     .photo-print::before{top:1.6%;left:-5%;transform:rotate(-35deg)}
     .photo-print::after{bottom:1.6%;right:-5%;transform:rotate(-35deg)}
-    .letter-verse{color:#5e3a33;text-align:center;font:400 clamp(1.08rem,5.35vw,1.48rem)/1.87 OurdayHand,"Kaiti SC",STKaiti,KaiTi,"Songti SC",serif;letter-spacing:.065em;font-synthesis:none;scroll-margin-top:5rem}
+    .letter-verse,.last-note{text-align:center;scroll-margin-top:5rem}
     .letter-verse p{margin:0;text-wrap:balance}
     .letter-verse p + p{margin-top:.62em;color:var(--wine)}
     #our-note{padding:9.6% 1rem 0}
     .end-flourish{padding:4% 0 7.4%;color:#ac7559}
     .end-flourish svg{display:block;width:27%;margin:auto}
-    #blessing{max-width:37rem;margin:0 auto;padding:1.45rem 1rem 1.35rem}
-    #blessing .hills{display:block;width:8.8em;height:auto;margin:0 auto .95em;color:#ac7559}
+    #blessing{max-width:37rem;margin:0 auto;padding:2.5rem 1rem max(2rem,env(safe-area-inset-bottom))}
+    #blessing .hills{display:block;width:clamp(9.5rem,46vw,13rem);height:auto;margin:0 auto 1.25rem;color:#ac7559}
     @supports not ((-webkit-mask-image:url("")) or (mask-image:url(""))){.happiness{font:500 5.5rem/1 "Songti SC",serif;color:var(--wine);background:none}}
 
     .photo-paper .place{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);align-items:center;gap:clamp(.8rem,4.2vw,1.35rem);padding:1.18rem 0 1.12rem}
@@ -168,7 +169,7 @@
     .traffic .journey>div:first-child{border-top:0;padding-top:.7rem}
     @media(max-width:359px){.photo-paper .place{grid-template-columns:37.5% minmax(0,1fr);gap:.6rem}.place .venue-line strong{font-size:1.06rem}.place .venue-label{font-size:.86rem}.rail-head h2{font-size:1.12rem}.rail-picker{flex-basis:10.7rem}.rail-picker select{padding-left:.55rem}.place .venue-line{gap:.08rem}}
     @media(max-width:300px){.photo-paper .place{grid-template-columns:1fr}.venue-line{justify-content:center}}\n  </style>
-  <link rel="stylesheet" href="puzzle-31ae0d76.css">
+  <link rel="stylesheet" href="puzzle-fbf34045.css">
   <script defer src="puzzle-da8ae04c.js"></script>
 <!-- wishes:head -->
   <link rel="stylesheet" href="guest-2a67dd1e.css">
@@ -229,8 +230,8 @@
         <img loading="lazy" decoding="async" src="books-b7c4b20f.jpg" width="1170" height="780" alt="我们躺在摊开的书本间，伸手比出取景框">
       </figure>
       <div class="letter-verse" id="our-note">
-        <p>因爱，寻常烟火亦有新意，<br>旧日山河别有风光。</p>
-        <p>来日如何，且留给来日，<br>今朝有幸，便尽兴今朝</p>
+        <p>因爱，寻常烟火亦有新意，<br>旧日街道别有风光。</p>
+        <p>来日如何，且留给来日，<br>今朝有幸，便尽兴今朝。</p>
       </div>
       <div class="end-flourish" aria-hidden="true">
         <svg viewBox="0 0 118 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.15"><path d="M1 15C25 14 47 16 58 21C83 0 63 0 59 11C53 0 38 4 58 21C69 16 92 14 117 15"/></svg>
@@ -317,17 +318,10 @@
       </div>
       </div>
     </section>
-    <footer class="letter-verse" id="blessing">
-      <svg class="hills" aria-hidden="true" viewBox="0 0 212 56" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
-        <circle cx="108" cy="21" r="11" fill="#d59265" fill-opacity=".32" stroke="none"/>
-        <path d="M28 36Q43 32 51 26T65 24Q75 29 81 26L97 18Q101 16 109 23T124 30L142 24Q146 23 155 30L177 37" fill="#e4c4a1" fill-opacity=".26" stroke-opacity=".52"/>
-        <path d="M2 40Q22 40 34 34L49 28Q54 26 61 30L83 39Q93 42 107 40M90 39Q106 35 117 30L141 17Q146 14 153 20L174 33Q183 38 210 40"/>
-        <path d="M126 36L151 28Q155 26 161 30L172 36M47 46H103M113 46H150M87 51H125" stroke-opacity=".66"/>
-        <path d="M66 10Q71 10 74 14Q76 9 81 8M83 5Q86 5 88 8Q90 5 93 4"/>
-      </svg>
-      <p>愿有爱者，爱意日盛；<br>愿独行者，天地愈宽。</p>
-      <p>祝愿诸君，<br>山河万里，心之所往，<br>人生百年，平安喜乐。</p>
-    </footer>
+    <div class="last-note" id="see-you">
+      <svg aria-hidden="true" width="120" height="30" viewBox="0 0 118 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"><path d="M1 15C25 14 47 16 58 21C83 0 63 0 59 11C53 0 38 4 58 21C69 16 92 14 117 15"/></svg>
+      <p>这一次，换我们等你。<br>一月二十三日，婚礼见。</p>
+    </div>
 <a class="secret-invite" href="#puzzle" aria-controls="puzzle">
       <span>下滑解锁彩蛋</span>
       <svg aria-hidden="true" width="24" height="19" viewBox="0 0 24 19"><path d="m5 3 7 6 7-6M5 10l7 6 7-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/></svg>
@@ -438,12 +432,19 @@
           <div id="tally-bars" hidden></div>
           <p id="tally-note"></p>
         </section>
-        <div class="last-note">
-          <svg aria-hidden="true" width="120" height="30" viewBox="0 0 118 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"><path d="M1 15C25 14 47 16 58 21C83 0 63 0 59 11C53 0 38 4 58 21C69 16 92 14 117 15"/></svg>
-          <p>这一次，换我们等你。<br>一月二十三日，婚礼见。</p>
-          <a href="#details">回到婚礼信息</a>
-        </div>
       </div>
+      <footer class="letter-verse" id="blessing">
+        <svg class="hills" aria-hidden="true" viewBox="0 0 212 56" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+          <circle cx="108" cy="21" r="11" fill="#d59265" fill-opacity=".32" stroke="none"/>
+          <path d="M28 36Q43 32 51 26T65 24Q75 29 81 26L97 18Q101 16 109 23T124 30L142 24Q146 23 155 30L177 37" fill="#e4c4a1" fill-opacity=".26" stroke-opacity=".52"/>
+          <path d="M2 40Q22 40 34 34L49 28Q54 26 61 30L83 39Q93 42 107 40M90 39Q106 35 117 30L141 17Q146 14 153 20L174 33Q183 38 210 40"/>
+          <path d="M126 36L151 28Q155 26 161 30L172 36M47 46H103M113 46H150M87 51H125" stroke-opacity=".66"/>
+          <path d="M66 10Q71 10 74 14Q76 9 81 8M83 5Q86 5 88 8Q90 5 93 4"/>
+        </svg>
+        <p>愿有爱者，爱意日盛；<br>愿独行者，天地愈宽。</p>
+        <p>祝愿诸君，<br>山河万里，心之所往，<br>人生百年，平安喜乐。</p>
+        <a href="#details">回到婚礼信息</a>
+      </footer>
     </section>
   </main>
   <script>
