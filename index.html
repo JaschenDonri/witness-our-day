@@ -55,8 +55,6 @@
     @media(max-height:440px) and (max-width:400px){.film .end-guide{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}}
     .controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(251,245,235,.94)}
     .prompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5em;white-space:nowrap;padding:.6rem 1rem;border-radius:2rem}
-    .sound-on,.film:not(.audible) .sound-on,.audible .sound-off{display:none}
-    .audible .sound-on{display:inline}
     .details a{color:var(--wine);text-decoration:none}
     .details a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     .date{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:.55em;margin:.9rem 0 1.25rem;font-size:1.0625rem;font-variant-numeric:tabular-nums}
@@ -167,8 +165,8 @@
   <link rel="stylesheet" href="puzzle-15194ac0.css">
   <script defer src="puzzle-560e4823.js"></script>
 <!-- wishes:head -->
-  <link rel="stylesheet" href="guest-785028d2.css">
-  <script defer src="guest-a67f8843.js"></script>
+  <link rel="stylesheet" href="guest-e66f5e25.css">
+  <script defer src="guest-27f021a1.js"></script>
 <!-- wishes:head-end -->
 </head>
 <body>
@@ -183,9 +181,6 @@
       <div class="controls">
         <button id="pause" type="button" aria-label="暂停播放" title="暂停播放" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14m7-14v14" stroke-width="3"/></svg>
-        </button>
-        <button id="sound" type="button" aria-label="开启声音" title="开启声音">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/><path class="sound-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
         </button>
         <button id="expand" type="button" aria-label="全屏观看" title="全屏观看" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path id="extent-icon" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
@@ -407,7 +402,6 @@
     const film = document.querySelector("#film");
     const movie = document.querySelector("#movie");
     const promptButton = document.querySelector("#prompt");
-    const soundButton = document.querySelector("#sound");
     const pauseButton = document.querySelector("#pause");
     const expandButton = document.querySelector("#expand");
     const inPreview = window.parent !== window && new URLSearchParams(location.search).get("preview") === "phone";
@@ -538,12 +532,6 @@
       promptButton.hidden = false;
       pauseButton.hidden = true;
     }
-    function syncSound() {
-      const label = movie.muted ? "开启声音" : "关闭声音";
-      soundButton.setAttribute("aria-label", label);
-      soundButton.title = label;
-      film.classList.toggle("audible", !movie.muted);
-    }
     const endGuide = document.querySelector("#end-guide");
     let hasStarted = false;
     let openAfterFullscreen = false;
@@ -603,19 +591,12 @@
       film.classList.remove("has-frame");
       promptFor("重新加载");
     });
-    movie.addEventListener("volumechange", syncSound);
     promptButton.addEventListener("click", () => start(true));
     pauseButton.addEventListener("click", () => movie.pause());
-    soundButton.addEventListener("click", () => {
-      movie.muted = !movie.muted;
-      syncSound();
-      if (!movie.muted && movie.paused && !movie.ended) start();
-    });
     document.addEventListener("WeixinJSBridgeReady", () => {
       if (!hasStarted && movie.paused && !movie.ended && !movie.error && movie.currentTime === 0) start();
     }, {once:true});
     movie.muted = true;
-    syncSound();
     start();
   </script>
 <!-- wishes:body -->
@@ -635,9 +616,24 @@
           <path class="wish-off" d="M3 23 25 2" stroke-width="2.1"/>
         </svg>
       </button>
+      <button type="button" id="music-switch" aria-label="开启音乐" aria-pressed="false" title="开启音乐" hidden>
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <g class="music-rotor">
+          <g class="music-notes" fill="currentColor" stroke="none">
+            <path d="M9.2 7.2 23 4v3.85L9.2 11.1Z"/>
+            <ellipse cx="6.85" cy="21.25" rx="3.95" ry="2.94" transform="rotate(-17 6.85 21.25)"/>
+            <ellipse cx="19.55" cy="18.25" rx="3.95" ry="2.94" transform="rotate(-17 19.55 18.25)"/>
+          </g>
+          <path d="M10 21V8.1L22.3 5.2V18" stroke-width="2"/>
+          </g>
+          <g class="music-off"><path d="M3.5 3.5l21 21" stroke="#fffaf1" stroke-width="5.1"/><path d="M3.5 3.5l21 21" stroke-width="2.1"/></g>
+        </svg>
+      </button>
     </div>
+    <div id="music-tip" role="status" hidden></div>
     <div id="barrage-note" role="status" hidden></div>
   </div>
+  <audio id="invite-song" data-soundtrack="soundtrack-88a14887853c.mp3" loop preload="none" playsinline hidden></audio>
   <dialog id="guest-sheet" class="guest-sheet" data-ink="chalk-f3b92bc9.png" aria-labelledby="wish-title">
     <header class="wish-header">
       <div class="wish-heading-lock">
