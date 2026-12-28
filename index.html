@@ -140,7 +140,7 @@
     .rail-info,.traffic{padding:1.15rem 0;border-top:1px solid var(--rule);text-align:left}
     .details h2{font:600 1.21rem/1.45 var(--serif);letter-spacing:.03em;color:var(--wine);margin:0}
     .rail-head{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
-    .rail-picker{position:relative;flex:1 0 9.8rem;max-width:13rem}
+    .rail-picker{position:relative;flex:1 0 10.7rem;max-width:13rem}
     .rail-picker select{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:44px;background:#fffaf1dd;border:1px solid #bc9986;border-radius:.65rem;padding:.45rem 1.7rem .45rem .8rem;font:inherit;color:var(--wine);cursor:pointer}
     .rail-picker:after{content:"";position:absolute;right:.82rem;top:calc(50% - .34em);width:.48em;height:.48em;transform:rotate(45deg);border:solid var(--wine);border-width:0 1.5px 1.5px 0;pointer-events:none}
     .route-facts{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;margin-top:.85rem;line-height:1.45}
@@ -153,7 +153,7 @@
     .traffic,.rail-info{padding-bottom:0}
     .traffic .journey{margin:0}
     .traffic .journey>div:first-child{border-top:0;padding-top:.7rem}
-    @media(max-width:359px){.photo-paper .place{grid-template-columns:37.5% minmax(0,1fr);gap:.6rem}.place .venue-line strong{font-size:1.06rem}.place .venue-label{font-size:.86rem}.rail-head h2{font-size:1.12rem}.rail-picker{flex-basis:9rem}.rail-picker select{padding-left:.55rem}.place .venue-line{gap:.08rem}}
+    @media(max-width:359px){.photo-paper .place{grid-template-columns:37.5% minmax(0,1fr);gap:.6rem}.place .venue-line strong{font-size:1.06rem}.place .venue-label{font-size:.86rem}.rail-head h2{font-size:1.12rem}.rail-picker{flex-basis:10.7rem}.rail-picker select{padding-left:.55rem}.place .venue-line{gap:.08rem}}
     @media(max-width:300px){.photo-paper .place{grid-template-columns:1fr}.venue-line{justify-content:center}}\n  </style>
 </head>
 <body>
@@ -278,13 +278,14 @@
         <p class="from-hotel">酒店到酒楼约 440 米，步行约 6 分钟<a href="https://uri.amap.com/navigation?from=114.067663,22.533556,深圳温德姆至尊酒店&amp;to=114.068540,22.531205,福青龙大酒楼&amp;mode=walk&amp;src=wedding_invitation&amp;callnative=1">步行路线</a></p>
         <section class="rail-info" aria-labelledby="arrive">
           <div class="rail-head">
-            <h2 id="arrive">从车站到酒店</h2>
-            <label class="rail-picker"><select id="station" aria-label="选择到达的火车站">
-            <optgroup label="高铁及普速车站"><option value="0">深圳北站</option><option value="1">福田站</option><option value="2">深圳站（罗湖）</option><option value="3">深圳东站</option><option value="4">深圳坪山站</option><option value="5">光明城站</option><option value="6">平湖站</option></optgroup><optgroup label="城际车站"><option value="7">深圳机场站</option><option value="8">深圳机场北站</option><option value="9">福海西站</option><option value="10">沙井西站</option></optgroup>
+            <h2 id="arrive">到店路线</h2>
+            <label class="rail-picker"><select id="station" aria-label="选择到达的火车站或机场">
+            <option value="0">深圳北站</option><option value="1">深圳站（罗湖）</option><option value="2">深圳东站</option><option value="3">福田站</option><option value="4">深圳宝安国际机场</option>
             </select></label>
           </div>
           <div aria-live="polite" aria-atomic="true">
             <div class="route-facts"><b>打车</b><span id="taxi">约 10 公里 · 20–30 分钟</span></div>
+            <p id="pickup" hidden></p>
             <div class="route-facts"><b>地铁</b><span id="duration">约 35–45 分钟</span><a id="rail-map" href="https://uri.amap.com/navigation?from=114.029506,22.609878,深圳北站&amp;to=114.067663,22.533556,深圳温德姆至尊酒店&amp;mode=bus&amp;src=wedding_invitation&amp;callnative=1">查看路线</a></div>
             <p id="rail-route">在深圳北站乘 4 号线（福田口岸方向），到会展中心换 1 号线（罗湖方向），坐 1 站到岗厦。</p>
           </div>
@@ -308,11 +309,14 @@
       if (inPreview) link.target = "_top";
       link.addEventListener("click", () => { cancelReplay(); movie.pause(); });
     }
-    const stationRoutes = [{"name":"深圳北站","p":"114.029506,22.609878","km":"10","drive":"20–30","metro":"35–45","route":"在深圳北站乘 4 号线（福田口岸方向），到会展中心换 1 号线（罗湖方向），坐 1 站到岗厦。"},{"name":"福田站","p":"114.057201,22.538136","km":"2.6","drive":"10–15","metro":"20–30","route":"在福田站乘 11 号线（岗厦北方向），到岗厦北换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"深圳站","p":"114.117716,22.531951","km":"8.3","drive":"20–30","metro":"25–35","route":"出站跟随罗湖地铁站指引，乘 1 号线（机场东方向）直达岗厦。"},{"name":"深圳东站","p":"114.119860,22.601897","km":"12","drive":"30–40","metro":"35–45","route":"从深圳东站步行至布吉地铁站，乘 14 号线到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"深圳坪山站","p":"114.327179,22.707317","km":"43","drive":"60–80","metro":"80–95","route":"从坪山地铁站乘 16 号线到坪山围，换 14 号线到岗厦北，再换 10 号线（福田口岸方向）坐 1 站到岗厦。"},{"name":"光明城站","p":"113.954945,22.732419","km":"34","drive":"55–75","metro":"80–95","route":"从光明城地铁站乘 13 号线到深大，换 1 号线（罗湖方向）到岗厦。"},{"name":"平湖站","p":"114.124636,22.692304","km":"25","drive":"40–55","metro":"60–75","route":"步行至平湖地铁站，乘 10 号线（福田口岸方向）直达岗厦。"},{"name":"深圳机场站","p":"113.813803,22.624026","km":"33","drive":"40–55","metro":"60–75","route":"从机场地铁站乘 11 号线到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"深圳机场北站","p":"113.798345,22.651215","km":"36","drive":"45–65","metro":"60–75","route":"从机场北地铁站乘 11 号线到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"福海西站","p":"113.789610,22.689957","km":"45","drive":"50–70","metro":"80–95","route":"从福海西地铁站乘 12 号线到福永，换 11 号线到岗厦北，再换 10 号线（福田口岸方向）坐 1 站到岗厦。"},{"name":"沙井西站","p":"113.793394,22.733508","km":"55","drive":"60–85","metro":"105–125","route":"步行至蚝乡地铁站，乘 12 号线到福永，换 11 号线到岗厦北，再换 10 号线（福田口岸方向）到岗厦。步行较多，带行李建议打车。"}];
+    const stationRoutes = [{"name":"深圳北站","p":"114.029506,22.609878","km":"10","drive":"20–30","metro":"35–45","route":"在深圳北站乘 4 号线（福田口岸方向），到会展中心换 1 号线（罗湖方向），坐 1 站到岗厦。"},{"name":"深圳站","p":"114.117716,22.531951","km":"8.3","drive":"20–30","metro":"25–35","route":"出站跟随罗湖地铁站指引，乘 1 号线（机场东方向）直达岗厦。"},{"name":"深圳东站","p":"114.119860,22.601897","km":"12","drive":"30–40","metro":"35–45","route":"从深圳东站步行至布吉地铁站，乘 14 号线到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"福田站","p":"114.057201,22.538136","km":"2.6","drive":"10–15","metro":"20–30","route":"在福田站乘 11 号线（红岭南方向），到岗厦北换 10 号线（福田口岸方向），坐 1 站到岗厦。"},{"name":"深圳宝安国际机场T3航站楼","p":"113.811840,22.627554","km":"33","drive":"40–60","metro":"60–75","pickup":"从 T3 航站楼到达厅前往地面交通中心，出租车在二楼东侧 13 号门外上车。网约车请按叫车软件提示前往上车点。","route":"按地铁指引前往机场站，乘 11 号线（红岭南方向）到岗厦北，换 10 号线（福田口岸方向），坐 1 站到岗厦。"}];
     const station = document.querySelector("#station");
     function showRoute() {
       const item = stationRoutes[Number(station.value)] || stationRoutes[0];
       document.querySelector("#taxi").textContent = "约 " + item.km + " 公里 · " + item.drive + " 分钟";
+      const pickup = document.querySelector("#pickup");
+      pickup.hidden = !item.pickup;
+      pickup.textContent = item.pickup || "";
       document.querySelector("#duration").textContent = "约 " + item.metro + " 分钟";
       document.querySelector("#rail-route").textContent = item.route;
       document.querySelector("#rail-map").href = "https://uri.amap.com/navigation?from=" + item.p + "," + encodeURIComponent(item.name) + "&to=114.067663,22.533556," + encodeURIComponent("深圳温德姆至尊酒店") + "&mode=bus&src=wedding_invitation&callnative=1";
