@@ -113,8 +113,14 @@
     .photo-print::before,.photo-print::after{content:"";position:absolute;width:19%;height:8%;background:rgba(220,188,141,.55);clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,97% 60%,100% 80%,99% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%)}
     .photo-print::before{top:1.6%;left:-5%;transform:rotate(-35deg)}
     .photo-print::after{bottom:1.6%;right:-5%;transform:rotate(-35deg)}
-    .end-flourish{padding:8.4% 0 7.4%;color:#ac7559}
+    .letter-verse{color:#5e3a33;text-align:center;font:400 clamp(1.08rem,5.35vw,1.48rem)/1.87 OurdayHand,"Kaiti SC",STKaiti,KaiTi,"Songti SC",serif;letter-spacing:.065em;font-synthesis:none;scroll-margin-top:5rem}
+    .letter-verse p{margin:0;text-wrap:balance}
+    .letter-verse p + p{margin-top:.62em;color:var(--wine)}
+    #our-note{padding:9.6% 1rem 0}
+    .end-flourish{padding:4% 0 7.4%;color:#ac7559}
     .end-flourish svg{display:block;width:27%;margin:auto}
+    #blessing{max-width:37rem;margin:0 auto;padding:1.45rem 1rem 1.35rem}
+    #blessing .hills{display:block;width:8.8em;height:auto;margin:0 auto .95em;color:#ac7559}
     @supports not ((-webkit-mask-image:url("")) or (mask-image:url(""))){.happiness{font:500 5.5rem/1 "Songti SC",serif;color:var(--wine);background:none}}
 
     .photo-paper .place{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);align-items:center;gap:clamp(.8rem,4.2vw,1.35rem);padding:1.18rem 0 1.12rem}
@@ -165,7 +171,7 @@
   <link rel="stylesheet" href="puzzle-31ae0d76.css">
   <script defer src="puzzle-da8ae04c.js"></script>
 <!-- wishes:head -->
-  <link rel="stylesheet" href="guest-d7c2eb4c.css">
+  <link rel="stylesheet" href="guest-2a67dd1e.css">
   <script defer src="guest-83e0af37.js"></script>
 <!-- wishes:head-end -->
 </head>
@@ -222,6 +228,10 @@
       <figure class="photo-print">
         <img loading="lazy" decoding="async" src="books-b7c4b20f.jpg" width="1170" height="780" alt="我们躺在摊开的书本间，伸手比出取景框">
       </figure>
+      <div class="letter-verse" id="our-note">
+        <p>因爱，寻常烟火亦有新意，<br>旧日山河别有风光。</p>
+        <p>来日如何，且留给来日，<br>今朝有幸，便尽兴今朝</p>
+      </div>
       <div class="end-flourish" aria-hidden="true">
         <svg viewBox="0 0 118 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.15"><path d="M1 15C25 14 47 16 58 21C83 0 63 0 59 11C53 0 38 4 58 21C69 16 92 14 117 15"/></svg>
       </div>
@@ -307,6 +317,17 @@
       </div>
       </div>
     </section>
+    <footer class="letter-verse" id="blessing">
+      <svg class="hills" aria-hidden="true" viewBox="0 0 212 56" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+        <circle cx="108" cy="21" r="11" fill="#d59265" fill-opacity=".32" stroke="none"/>
+        <path d="M28 36Q43 32 51 26T65 24Q75 29 81 26L97 18Q101 16 109 23T124 30L142 24Q146 23 155 30L177 37" fill="#e4c4a1" fill-opacity=".26" stroke-opacity=".52"/>
+        <path d="M2 40Q22 40 34 34L49 28Q54 26 61 30L83 39Q93 42 107 40M90 39Q106 35 117 30L141 17Q146 14 153 20L174 33Q183 38 210 40"/>
+        <path d="M126 36L151 28Q155 26 161 30L172 36M47 46H103M113 46H150M87 51H125" stroke-opacity=".66"/>
+        <path d="M66 10Q71 10 74 14Q76 9 81 8M83 5Q86 5 88 8Q90 5 93 4"/>
+      </svg>
+      <p>愿有爱者，爱意日盛；<br>愿独行者，天地愈宽。</p>
+      <p>祝愿诸君，<br>山河万里，心之所往，<br>人生百年，平安喜乐。</p>
+    </footer>
 <a class="secret-invite" href="#puzzle" aria-controls="puzzle">
       <span>下滑解锁彩蛋</span>
       <svg aria-hidden="true" width="24" height="19" viewBox="0 0 24 19"><path d="m5 3 7 6 7-6M5 10l7 6 7-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/></svg>
